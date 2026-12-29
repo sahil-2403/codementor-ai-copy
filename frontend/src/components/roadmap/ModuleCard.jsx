@@ -174,14 +174,13 @@ export default function ModuleCard({
         {expanded && (
           <div id={contentId} className="border-t border-border/80 bg-surface">
             {lessons.length ? (
-              <ol className="divide-y divide-border/80 px-4 sm:px-5">
+              <ol className="space-y-2 px-4 py-3 sm:px-5">
                 {lessons.map((item, lessonIndex) => {
                   const lesson = item.lesson;
                   const lessonId = lesson?._id || (typeof lesson === 'string' ? lesson : null);
                   const lessonNumber = lessonNumberStart + lessonIndex;
                   const lessonTitle = lesson?.title || `Lesson ${lessonNumber}`;
                   const lessonLocked = item.status === 'locked' || !lessonId;
-                  const activeLesson = item.status === 'available' || item.status === 'in_progress';
                   const LessonIcon = getLessonIcon(item.status, lessonLocked);
 
                   const rowContent = (
@@ -192,8 +191,7 @@ export default function ModuleCard({
                             'grid h-8 w-8 shrink-0 place-items-center rounded-full',
                             lessonLocked && 'bg-surface-secondary text-muted-foreground',
                             item.status === 'completed' && !lessonLocked && 'bg-success-soft text-success',
-                            activeLesson && !lessonLocked && 'bg-primary-soft text-primary-strong',
-                            !lessonLocked && !activeLesson && item.status !== 'completed' && 'bg-surface-secondary text-muted-foreground',
+                            !lessonLocked && item.status !== 'completed' && 'bg-primary-soft text-primary-strong',
                           )}
                           aria-hidden="true"
                         >
@@ -211,14 +209,11 @@ export default function ModuleCard({
                   return (
                     <li key={lessonId || `${module._id || module.title}-${lessonIndex}`}>
                       {lessonLocked ? (
-                        <div className="flex items-center justify-between gap-4 px-1 py-3.5" aria-disabled="true">{rowContent}</div>
+                        <div className="flex items-center justify-between gap-4 px-2 py-3.5" aria-disabled="true">{rowContent}</div>
                       ) : (
                         <Link
                           to={`/lessons/${lessonId}`}
-                          className={cn(
-                            'group flex items-center justify-between gap-4 rounded-control px-1 py-3.5 transition hover:px-2 hover:bg-surface-secondary/70',
-                            activeLesson && 'bg-primary-soft/40 px-2',
-                          )}
+                          className="group flex items-center justify-between gap-4 rounded-control px-2 py-3.5 transition-colors hover:bg-surface-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                         >
                           {rowContent}
                         </Link>
