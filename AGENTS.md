@@ -29,12 +29,10 @@ The project should be smaller and easier to understand, not an enterprise-scale 
 
 ### Git and approvals
 
-- Never commit directly to `main`.
-- Do all implementation work on a dedicated feature branch created from the current working branch/main as appropriate. Use descriptive branch and commit names.
-- Keep changes focused and reviewable. Prefer small commits grouped by phase.
+- Implement future approved changes directly on `main`; do not create feature branches or pull requests unless the user changes this workflow.
+- Keep changes focused and reviewable. Prefer small, descriptive commits grouped by phase.
 - Do not force-push, rewrite shared history, delete branches, or overwrite unrelated work.
-- Do not merge any branch into `main`, or close/delete recovery branches, without the user's explicit approval.
-- Do not create a PR unless the user asks for one.
+- The user has authorized the current simplification work to be merged into `main`; future changes should also target `main` directly.
 - Before each phase, inspect the current code and report the actual files and dependencies affected. Do not blindly apply file lists from an earlier review.
 - If a recommendation conflicts with the current implementation or backend contract, stop and explain the conflict before changing behavior.
 
