@@ -3,7 +3,7 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import EmptyState from '../components/common/EmptyState.jsx';
 import Loader from '../components/common/Loader.jsx';
 import { onboardingApi } from '../api/onboardingApi.js';
-import { ONBOARDING_STATE, ROADMAP_SETUP_STATES } from '../constants/domainEnums.js';
+import { ASSESSMENT_SETUP_STATES, ONBOARDING_STATE, ROADMAP_SETUP_STATES } from '../constants/domainEnums.js';
 import { useAuth } from '../hooks/useAuth.js';
 
 export default function OnboardingGuard({ mode = 'needs-onboarding' }) {
@@ -66,12 +66,7 @@ export default function OnboardingGuard({ mode = 'needs-onboarding' }) {
   const hasActiveCourse = Boolean(data?.hasActiveCourse);
   const hasPendingEnrollment = Boolean(data?.hasPendingEnrollment);
   const isCatalog = location.pathname === '/onboarding/catalog';
-  const assessmentSetupStates = [
-    ONBOARDING_STATE.ASSESSMENT_CHOICE_PENDING,
-    ONBOARDING_STATE.ASSESSMENT_IN_PROGRESS,
-    ONBOARDING_STATE.ASSESSMENT_COMPLETED
-  ];
-  const needsAssessmentMigration = assessmentSetupStates.includes(data?.state);
+  const needsAssessmentMigration = ASSESSMENT_SETUP_STATES.includes(data?.state);
 
   if (mode === 'needs-onboarding') {
     if (needsAssessmentMigration && location.pathname !== '/onboarding/level') {
