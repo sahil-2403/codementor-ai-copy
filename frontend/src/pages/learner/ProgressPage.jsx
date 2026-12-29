@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, BarChart3, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { BarChart3 } from 'lucide-react';
 import Loader from '../../components/common/Loader.jsx';
 import Button from '../../components/common/Button.jsx';
 import Badge from '../../components/common/Badge.jsx';
@@ -12,8 +12,6 @@ import SectionHeader from '../../components/common/SectionHeader.jsx';
 import StatusPill from '../../components/common/StatusPill.jsx';
 import CourseProgress from '../../components/progress/CourseProgress.jsx';
 import { progressApi } from '../../api/progressApi.js';
-import { reportApi } from '../../api/reportApi.js';
-import { formatDate } from '../../utils/formatDate.js';
 import notify from '../../utils/notify.js';
 
 const formatSource = (value) => value === 'assessment'
@@ -121,43 +119,12 @@ function RevisionsSection({ items = [], updatingRevision, onUpdate, getPath }) {
   );
 }
 
-function LatestReportPreview({ report, isLoading }) {
-  return (
-    <Card variant="compact">
-      <SectionHeader
-        title="Latest weekly report"
-        actions={
-          <Link to="/reports" className="inline-flex items-center gap-1 text-sm font-semibold text-primary-strong">
-            View reports <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        }
-      />
-
-      {isLoading ? (
-        <p className="mt-3 text-sm text-muted-foreground">Loading latest report...</p>
-      ) : report ? (
-        <div className="mt-3">
-          <p className="text-xs font-semibold text-muted-foreground">Week of {formatDate(report.weekStart || report.createdAt)}</p>
-          <p className="mt-2 break-words text-sm leading-7 text-foreground">{report.summary}</p>
-          {report.nextWeekFocus?.length ? (
-            <p className="mt-2 break-words text-sm text-muted-foreground">Next: {report.nextWeekFocus.slice(0, 2).join(' · ')}</p>
-          ) : null}
-        </div>
-      ) : (
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">No weekly report yet. Create one after you have some learning activity this week.</p>
-      )}
-    </Card>
-  );
-}
-
 export default function ProgressPage() {
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const [reportsData, setReportsData] = useState(null);
-  const [reportsLoading, setReportsLoading] = useState(true);
   const [updatingRevision, setUpdatingRevision] = useState(null);
 
   useEffect(() => {
@@ -177,19 +144,6 @@ export default function ProgressPage() {
 
     return () => { active = false; };
   }, [loadAttempt]);
-
-  useEffect(() => {
-    let active = true;
-    reportApi.list()
-      .then((result) => {
-        if (active) setReportsData(result);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setReportsLoading(false);
-      });
-    return () => { active = false; };
-  }, []);
 
   const updateRevision = async (revisionId, status) => {
     setUpdatingRevision({ revisionId, status });
@@ -231,7 +185,6 @@ export default function ProgressPage() {
   const progress = data.progress;
   const dueRevisions = data.dueRevisions || [];
   const weakTopics = progress.weakTopics || [];
-  const latestReport = reportsData?.reports?.[0] || null;
   const completion = Math.max(0, Math.min(100, Number(progress.overallCompletion || 0)));
   const completedLessons = data.stats?.completedLessons ?? progress.completedLessons?.length ?? 0;
   const totalLessons = data.stats?.totalLessons || 0;
@@ -250,11 +203,6 @@ export default function ProgressPage() {
         eyebrowIcon={BarChart3}
         title="Your learning progress"
         description="Track completion, quiz results, topics to improve, and revisions that are ready for you."
-        actions={
-          <Link to="/reports" className="ui-button ui-button--secondary min-h-9 gap-2 px-3.5 text-xs sm:text-sm">
-            <FileText size={15} aria-hidden="true" /> Weekly reports
-          </Link>
-        }
       />
 
       <CourseProgress
@@ -272,7 +220,6 @@ export default function ProgressPage() {
         onUpdate={updateRevision}
         getPath={revisionPath}
       />
-      <LatestReportPreview report={latestReport} isLoading={reportsLoading} />
     </PageShell>
   );
 }

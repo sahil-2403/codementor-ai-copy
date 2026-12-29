@@ -25,10 +25,8 @@ const QuizPage = lazy(() => import('../pages/learner/QuizPage.jsx'));
 const QuizResultPage = lazy(() => import('../pages/learner/QuizResultPage.jsx'));
 const MentorPage = lazy(() => import('../pages/learner/MentorPage.jsx'));
 const ProgressPage = lazy(() => import('../pages/learner/ProgressPage.jsx'));
-const ReportsPage = lazy(() => import('../pages/learner/ReportsPage.jsx'));
 const PracticePage = lazy(() => import('../pages/learner/PracticePage.jsx'));
 const PracticeTaskPage = lazy(() => import('../pages/learner/PracticeTaskPage.jsx'));
-const InterviewPage = lazy(() => import('../pages/learner/InterviewPage.jsx'));
 
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'));
 
@@ -61,10 +59,8 @@ export default function AppRoutes() {
             <Route path="/quizzes/result/:attemptId" element={<QuizResultPage />} />
             <Route path="/mentor" element={<MentorPage />} />
             <Route path="/progress" element={<ProgressPage />} />
-            <Route path="/reports" element={<ReportsPage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/practice/:taskId" element={<PracticeTaskPage />} />
-            <Route path="/interview" element={<InterviewPage />} />
           </Route>
         </Route>
 

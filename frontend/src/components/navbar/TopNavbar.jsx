@@ -11,7 +11,6 @@ const learnerLinks = [
   ['Dashboard', '/dashboard'],
   ['Roadmap', '/roadmap'],
   ['Practice', '/practice'],
-  ['Interview', '/interview'],
   ['Mentor', '/mentor'],
   ['Progress', '/progress']
 ];
@@ -116,7 +115,7 @@ export default function TopNavbar() {
 
       {user && learner && mobileOpen && <div id={mobileNavId} className="border-t border-border bg-surface px-4 py-4 sm:px-6 lg:hidden">
         <nav className="mx-auto grid max-w-7xl gap-1" aria-label="Mobile learner navigation">
-          {links.map(([label, href]) => <NavItem key={href} label={label} href={href} mobile />)}
+          {learnerLinks.map(([label, href]) => <NavItem key={href} label={label} href={href} mobile />)}
           <Button variant="ghost" onClick={(event) => openLogoutDialog(event, { fromMobileMenu: true })} className="mt-2 w-full justify-start gap-2 sm:hidden">
             <LogOut size={16} aria-hidden="true" /> Logout
           </Button>
