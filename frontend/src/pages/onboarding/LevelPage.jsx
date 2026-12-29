@@ -71,7 +71,10 @@ export default function LevelPage() {
       setSaving(true);
       setError('');
       await onboardingApi.saveLevel({ enrollmentId: enrollment._id, level: selected });
-      navigate(selected === 'beginner' ? '/onboarding/generating' : '/onboarding/assessment-intro');
+      if (selected !== 'beginner') {
+        await onboardingApi.skipAssessment({ enrollmentId: enrollment._id });
+      }
+      navigate('/onboarding/generating');
     } catch (err) {
       setError(err?.message || 'Could not save your level.');
     } finally {

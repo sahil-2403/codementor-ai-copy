@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, Sparkles, Target } from 'lucide-react';
+import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/common/Button.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
@@ -169,17 +169,13 @@ export default function RoadmapPage() {
 
   const modules = course.modules || [];
   const completion = data?.completion || {};
-  const isSkillCheckPersonalized = course.generatedReason === 'assessment_personalized' || Boolean(course.assessment);
-  const sourceLabel = isSkillCheckPersonalized
-    ? 'Personalized from skill check'
-    : 'Standard roadmap';
   const defaultExpandedIndex = findDefaultExpandedModule(modules, course.level);
   const currentModuleIndex = completion.isComplete
     ? -1
     : modules.findIndex((module) =>
       moduleLevel(module, course.level) === course.level && module.status !== 'completed');
   const moduleGroups = groupModulesByLevel(modules, course.level);
-  const headerEyebrow = `${sourceLabel} · Version ${course.version || 1}`;
+  const headerEyebrow = `Roadmap · Version ${course.version || 1}`;
 
   const startNextLevel = async () => {
     if (!completion.nextLevel || !completion.enrollmentId) return;
@@ -191,7 +187,8 @@ export default function RoadmapPage() {
         level: completion.nextLevel
       });
       notify.success(`${titleCase(completion.nextLevel)} level selected`);
-      navigate('/onboarding/assessment-intro');
+      await onboardingApi.skipAssessment({ enrollmentId: completion.enrollmentId });
+      navigate('/onboarding/generating');
     } catch (requestError) {
       notify.error(requestError.message || 'Could not start the next level');
     } finally {
@@ -210,18 +207,6 @@ export default function RoadmapPage() {
         actions={<LevelBadge level={course.level} />}
       />
 
-      {isSkillCheckPersonalized && course.personalizationSummary && (
-        <section className="flex items-start gap-3 rounded-surface border border-primary/20 bg-primary-soft/40 p-4 sm:p-5">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-primary text-white" aria-hidden="true">
-            <Target size={18} />
-          </span>
-          <div>
-            <p className="text-sm font-bold text-foreground">Your skill-check focus</p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{course.personalizationSummary}</p>
-            <p className="mt-2 text-xs font-semibold text-muted-foreground">Based on your verified skill-check scores.</p>
-          </div>
-        </section>
-      )}
 
       {completion.isComplete && (
         <section className="flex flex-col gap-4 rounded-surface border border-success/20 bg-success-soft/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
@@ -234,7 +219,7 @@ export default function RoadmapPage() {
             </h2>
             {completion.nextLevel && (
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                Start the next level and choose whether to take a short skill check before your new roadmap is created.
+                Start the next level and create a new roadmap for it.
               </p>
             )}
           </div>

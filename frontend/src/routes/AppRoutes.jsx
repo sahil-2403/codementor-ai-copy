@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Loader from '../components/common/Loader.jsx';
 import PublicLayout from '../layouts/PublicLayout.jsx';
 import SiteLayout from '../layouts/SiteLayout.jsx';
@@ -14,9 +14,6 @@ const ForgotPasswordPage = lazy(() => import('../pages/public/ForgotPasswordPage
 const ResetPasswordPage = lazy(() => import('../pages/public/ResetPasswordPage.jsx'));
 const CatalogPage = lazy(() => import('../pages/onboarding/CatalogPage.jsx'));
 const LevelPage = lazy(() => import('../pages/onboarding/LevelPage.jsx'));
-const AssessmentIntroPage = lazy(() => import('../pages/onboarding/AssessmentIntroPage.jsx'));
-const AssessmentPage = lazy(() => import('../pages/onboarding/AssessmentPage.jsx'));
-const AssessmentReportPage = lazy(() => import('../pages/onboarding/AssessmentReportPage.jsx'));
 const GeneratingPage = lazy(() => import('../pages/onboarding/GeneratingPage.jsx'));
 const DashboardPage = lazy(() => import('../pages/learner/DashboardPage.jsx'));
 const RoadmapPage = lazy(() => import('../pages/learner/RoadmapPage.jsx'));
@@ -46,9 +43,9 @@ export default function AppRoutes() {
           <Route element={<OnboardingGuard mode="needs-onboarding" />}>
             <Route path="/onboarding/catalog" element={<CatalogPage />} />
             <Route path="/onboarding/level" element={<LevelPage />} />
-            <Route path="/onboarding/assessment-intro" element={<AssessmentIntroPage />} />
-            <Route path="/onboarding/assessment" element={<AssessmentPage />} />
-            <Route path="/onboarding/assessment-report/:assessmentId" element={<AssessmentReportPage />} />
+            <Route path="/onboarding/assessment-intro" element={<Navigate to="/onboarding/level" replace />} />
+            <Route path="/onboarding/assessment" element={<Navigate to="/onboarding/level" replace />} />
+            <Route path="/onboarding/assessment-report/:assessmentId" element={<Navigate to="/onboarding/level" replace />} />
             <Route path="/onboarding/generating" element={<GeneratingPage />} />
           </Route>
           <Route element={<OnboardingGuard mode="needs-course" />}>

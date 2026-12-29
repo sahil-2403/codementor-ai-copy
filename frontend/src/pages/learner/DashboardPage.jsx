@@ -253,7 +253,6 @@ export default function DashboardPage() {
     studyPlan = []
   } = data;
 
-  const canPersonalize = Boolean(stats.canPersonalizeLater);
   const firstName = user?.name?.trim()?.split(/\s+/)[0] || 'Learner';
   const overallCompletion = stats.overallCompletion || progress?.overallCompletion || 0;
 
@@ -287,24 +286,6 @@ export default function DashboardPage() {
         }
       />
 
-      {canPersonalize && (
-        <section className="flex flex-col gap-4 rounded-surface border border-primary/20 bg-primary-soft/45 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-primary text-white" aria-hidden="true">
-              <Target size={18} />
-            </span>
-            <div>
-              <h2 className="text-base font-bold text-foreground">Personalize your roadmap with a skill check</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Take a short skill check so CodeMentor can highlight the topics that need more attention and connect them to your roadmap lessons.
-              </p>
-            </div>
-          </div>
-          <Link to="/onboarding/assessment?personalize=true" className="ui-button ui-button--primary min-h-9 shrink-0 px-4 text-sm">
-            <Target size={15} aria-hidden="true" /> Take skill check
-          </Link>
-        </section>
-      )}
 
       <OverviewStats stats={stats} />
 

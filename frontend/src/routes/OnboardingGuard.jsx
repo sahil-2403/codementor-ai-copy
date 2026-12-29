@@ -66,14 +66,23 @@ export default function OnboardingGuard({ mode = 'needs-onboarding' }) {
   const hasActiveCourse = Boolean(data?.hasActiveCourse);
   const hasPendingEnrollment = Boolean(data?.hasPendingEnrollment);
   const isCatalog = location.pathname === '/onboarding/catalog';
-  const isPersonalizeFlow = new URLSearchParams(location.search).get('personalize') === 'true';
+  const assessmentSetupStates = [
+    ONBOARDING_STATE.ASSESSMENT_CHOICE_PENDING,
+    ONBOARDING_STATE.ASSESSMENT_IN_PROGRESS,
+    ONBOARDING_STATE.ASSESSMENT_COMPLETED
+  ];
+  const needsAssessmentMigration = assessmentSetupStates.includes(data?.state);
 
   if (mode === 'needs-onboarding') {
+    if (needsAssessmentMigration && location.pathname !== '/onboarding/level') {
+      return <Navigate to="/onboarding/level" replace />;
+    }
+
     if (data?.state === ONBOARDING_STATE.CATALOG_PENDING && !isCatalog) {
       return <Navigate to="/onboarding/catalog" replace />;
     }
 
-    if (hasActiveCourse && !hasPendingEnrollment && !isCatalog && !isPersonalizeFlow) {
+    if (hasActiveCourse && !hasPendingEnrollment && !isCatalog) {
       return <Navigate to="/dashboard" replace />;
     }
 
@@ -83,6 +92,7 @@ export default function OnboardingGuard({ mode = 'needs-onboarding' }) {
   }
 
   if (mode === 'needs-course' && !hasActiveCourse) {
+    if (needsAssessmentMigration) return <Navigate to="/onboarding/level" replace />;
     return <Navigate to={data?.nextPath || '/onboarding/catalog'} replace />;
   }
 
