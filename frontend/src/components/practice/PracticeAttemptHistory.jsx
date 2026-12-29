@@ -32,7 +32,7 @@ export default function PracticeAttemptHistory({
       />
 
       {submissions.length ? (
-        <div className="mt-3 divide-y divide-border">
+        <div className="mt-3 divide-y divide-border/70">
           {submissions.map((submission) => {
             const fallback = isFallbackReview(submission);
             const aiReviewed = isAiReview(submission);
@@ -42,7 +42,7 @@ export default function PracticeAttemptHistory({
             const answerVisible = visibleSubmissionId === submission._id;
 
             return (
-              <article key={submission._id} className="py-4 first:pt-0 last:pb-0">
+              <article key={submission._id} className="rounded-control px-3 py-5 transition-colors hover:bg-surface-secondary/50 first:pt-3 last:pb-3">
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -54,24 +54,16 @@ export default function PracticeAttemptHistory({
                     <p className="mt-2 text-sm text-muted-foreground">Saved {formatDate(submission.createdAt)}</p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onToggleSubmission(submission._id)}
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-surface text-muted-foreground transition hover:border-primary/30 hover:text-primary"
-                    aria-expanded={isExpanded}
-                    aria-label={`${isExpanded ? 'Collapse' : 'Expand'} attempt ${submission.attemptNumber || 'details'}`}
-                  >
-                    <ChevronDown size={18} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
-                  </button>
-                </div>
-
-                {isExpanded ? (
-                  <div className="mt-4 border-t border-border pt-4">
-                    <div className="flex flex-wrap gap-2 sm:justify-end">
+                  <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex flex-wrap justify-end gap-2">
                       <Button
                         type="button"
                         variant="secondary"
-                        onClick={() => onToggleAnswer(submission._id)}
+                        className="min-h-8 px-2.5 text-xs"
+                        onClick={() => {
+                          if (!isExpanded) onToggleSubmission(submission._id);
+                          onToggleAnswer(submission._id);
+                        }}
                       >
                         {answerVisible ? 'Hide answer' : 'View answer'}
                       </Button>
@@ -80,17 +72,31 @@ export default function PracticeAttemptHistory({
                         <Button
                           type="button"
                           variant="secondary"
-                          className="border-primary/20 bg-primary-soft text-primary-strong hover:bg-primary-soft/70"
+                          className="min-h-8 border-primary/20 bg-primary-soft px-2.5 text-xs text-primary-strong hover:bg-primary-soft/70"
                           onClick={() => onReview(submission._id)}
                           isLoading={isReviewing}
-                          loadingLabel="Mentor reviewing..."
+                          loadingLabel="Reviewing..."
                         >
-                          <Sparkles size={15} aria-hidden="true" />
-                          {fallback ? 'Retry Mentor Review' : 'Mentor Review'}
+                          <Sparkles size={14} aria-hidden="true" />
+                          Mentor review
                         </Button>
                       ) : null}
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={() => onToggleSubmission(submission._id)}
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-surface text-muted-foreground transition hover:border-primary/30 hover:text-primary"
+                      aria-expanded={isExpanded}
+                      aria-label={`${isExpanded ? 'Collapse' : 'Expand'} attempt ${submission.attemptNumber || 'details'}`}
+                    >
+                      <ChevronDown size={18} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                {isExpanded ? (
+                  <div className="mt-4 border-t border-border pt-4">
                     {isReviewing ? (
                       <InlineAlert className="mt-4" title="Mentor review in progress">
                         Your saved attempt is being reviewed. Refreshing the page will not use another attempt.
