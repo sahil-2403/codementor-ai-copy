@@ -21,7 +21,7 @@ function NavItem({ label, href, onClick, mobile = false }) {
   return <NavLink
     onClick={onClick}
     to={href}
-    end={href === '/admin' || href === '/dashboard'}
+    end={href === '/dashboard'}
     className={({ isActive }) => cn(
       'rounded-control px-3 py-2 text-sm font-semibold transition duration-200',
       mobile && 'w-full',
@@ -44,7 +44,6 @@ export default function TopNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const learner = user?.role !== 'admin';
-  const links = learnerLinks;
   const homePath = user?.role === 'admin' ? '/' : user ? '/dashboard' : '/';
 
   useEffect(() => {
@@ -84,8 +83,8 @@ export default function TopNavbar() {
           <span className="truncate">CodeMentor AI</span>
         </Link>
 
-        {user && learner && <nav className="hidden items-center gap-1 lg:flex" aria-label={learner ? 'Learner navigation' : 'Admin navigation'}>
-          {links.map(([label, href]) => <NavItem key={href} label={label} href={href} />)}
+        {user && learner && <nav className="hidden items-center gap-1 lg:flex" aria-label="Learner navigation">
+          {learnerLinks.map(([label, href]) => <NavItem key={href} label={label} href={href} />)}
         </nav>}
 
         <div className="flex shrink-0 items-center gap-2">
@@ -116,7 +115,7 @@ export default function TopNavbar() {
       </div>
 
       {user && learner && mobileOpen && <div id={mobileNavId} className="border-t border-border bg-surface px-4 py-4 sm:px-6 lg:hidden">
-        <nav className="mx-auto grid max-w-7xl gap-1" aria-label={learner ? 'Mobile learner navigation' : 'Mobile admin navigation'}>
+        <nav className="mx-auto grid max-w-7xl gap-1" aria-label="Mobile learner navigation">
           {links.map(([label, href]) => <NavItem key={href} label={label} href={href} mobile />)}
           <Button variant="ghost" onClick={(event) => openLogoutDialog(event, { fromMobileMenu: true })} className="mt-2 w-full justify-start gap-2 sm:hidden">
             <LogOut size={16} aria-hidden="true" /> Logout
