@@ -200,6 +200,7 @@ export default function CatalogPage() {
       eyebrow="Course selection"
       title="Choose what you want to learn"
       description="Select one course to build a focused learning roadmap."
+      footerClassName="sticky bottom-4 z-20 rounded-surface border border-border bg-surface/95 p-3 shadow-lg backdrop-blur"
       footer={
         <div className="flex items-center justify-end gap-4 sm:justify-between">
           <p className="hidden text-sm text-muted-foreground sm:block">
