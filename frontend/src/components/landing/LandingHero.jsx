@@ -42,7 +42,7 @@ export default function LandingHero() {
         </div>
         <div className="mt-8 grid gap-3 text-sm text-muted-foreground sm:grid-cols-3">
           {[
-            "Courses & learning paths",
+            "Focused course roadmap",
             "Beginner to advanced",
             "Progress saved per course",
           ].map((item) => (
