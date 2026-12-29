@@ -146,7 +146,7 @@ export default function ModuleCard({
 
               {highPriority && focusTopics.length > 0 && (
                 <p className="mt-3 text-xs font-semibold text-warning sm:text-sm">
-                  Skill check: {focusTopics.map((item) => `${item.topic} ${item.score}%`).join(' · ')}
+                  Focus topics: {focusTopics.map((item) => `${item.topic} ${item.score}%`).join(' · ')}
                 </p>
               )}
 
