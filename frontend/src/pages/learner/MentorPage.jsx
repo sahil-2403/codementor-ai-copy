@@ -123,7 +123,8 @@ export default function MentorPage() {
     ? fallbackQuestions
     : suggestionsData?.savedQuestions || [];
   const dailyLimitReached = limitReachedOverride;
-  const aiAvailable = suggestionsData?.aiAvailable === true && !providerNotice;
+  // Availability reflects server configuration; a failed request should not disable retries.
+  const aiAvailable = suggestionsData?.aiAvailable === true;
   const canAsk = aiAvailable && !dailyLimitReached;
 
   useEffect(() => {
@@ -280,7 +281,7 @@ export default function MentorPage() {
   const orderedSuggestions = promptOrder
     .map((type) => suggestions.find((item) => item.promptType === type))
     .filter(Boolean);
-  const statusLabel = dailyLimitReached ? 'Limit reached' : aiAvailable ? 'Online' : 'Saved answers';
+  const statusLabel = dailyLimitReached ? 'Limit reached' : providerNotice ? 'Retry available' : aiAvailable ? 'Online' : 'Saved answers';
 
   return (
     <section className="-mx-4 -my-8 flex min-h-[calc(100vh-4rem)] flex-col bg-page sm:-mx-6 lg:-mx-8">
