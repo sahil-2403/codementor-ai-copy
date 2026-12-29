@@ -44,8 +44,6 @@ export default function MentorPage() {
   const [suggestionsLoading, setSuggestionsLoading] = useState(true);
   const [suggestionsError, setSuggestionsError] = useState(null);
   const [suggestionsAttempt, setSuggestionsAttempt] = useState(0);
-  const [aiStatusData, setAiStatusData] = useState(null);
-  const [statusLoading, setStatusLoading] = useState(true);
   const [isAsking, setIsAsking] = useState(false);
 
   const [localMessages, setLocalMessages] = useState([]);
@@ -105,21 +103,6 @@ export default function MentorPage() {
     };
   }, [lessonId, suggestionsAttempt]);
 
-  const reloadStatus = useCallback(async () => {
-    try {
-      const result = await mentorApi.status();
-      setAiStatusData(result);
-    } catch {
-      // Status is helpful for quota display, but mentor suggestions still decide availability.
-    } finally {
-      setStatusLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void reloadStatus();
-  }, [reloadStatus]);
-
   const historyMessages = useMemo(
     () => historyData?.chats?.[0]?.messages || [],
     [historyData]
@@ -137,15 +120,9 @@ export default function MentorPage() {
   const savedQuestions = fallbackQuestions.length
     ? fallbackQuestions
     : suggestionsData?.savedQuestions || [];
-  const mentorQuota = aiStatusData?.limits?.mentor_chat;
-  const dailyLimitReached = limitReachedOverride || mentorQuota?.remaining === 0;
-  const resetAt = aiStatusData?.resetAt;
+  const dailyLimitReached = limitReachedOverride;
   const aiAvailable = suggestionsData?.aiAvailable === true && !providerNotice;
   const canAsk = aiAvailable && !dailyLimitReached;
-
-  useEffect(() => {
-    if (mentorQuota?.remaining > 0) setLimitReachedOverride(false);
-  }, [mentorQuota?.remaining]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -178,9 +155,9 @@ export default function MentorPage() {
   const showLimitToast = useCallback(() => {
     notify.error('Daily mentor limit reached', {
       id: 'mentor-daily-limit',
-      description: `New mentor questions become available ${formatResetTime(resetAt)}.`
+      description: 'Please try again after the daily reset.'
     });
-  }, [resetAt]);
+  }, []);
 
   const sendPayload = useCallback(async ({ text, type = 'freeform' }) => {
     const message = String(text || '').trim();
@@ -229,7 +206,6 @@ export default function MentorPage() {
         setFallbackQuestions(result.savedQuestions || []);
       }
 
-      void reloadStatus();
     } catch (error) {
       setLocalMessages((current) => current.filter((item) => item.clientId !== optimisticId));
 
@@ -237,7 +213,6 @@ export default function MentorPage() {
         setLimitReachedOverride(true);
         reset({ message: '', promptType: 'freeform' });
         showLimitToast();
-        void reloadStatus();
         return;
       }
 
@@ -254,7 +229,6 @@ export default function MentorPage() {
     dailyLimitReached,
     isAsking,
     lessonId,
-    reloadStatus,
     reset,
     savedQuestions,
     showLimitToast
@@ -297,7 +271,7 @@ export default function MentorPage() {
     suggestionsLoading
   ]);
 
-  if (historyLoading || suggestionsLoading || statusLoading) {
+  if (historyLoading || suggestionsLoading) {
     return <Loader label="Loading mentor..." />;
   }
 
@@ -367,7 +341,7 @@ export default function MentorPage() {
           canAsk={canAsk}
           isAsking={isAsking}
           dailyLimitReached={dailyLimitReached}
-          resetDescription={formatResetTime(resetAt)}
+          resetDescription={formatResetTime()}
           onSubmit={handleSubmit((values) => sendPayload({ text: values.message }))}
         />
       </div>
