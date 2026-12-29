@@ -69,16 +69,16 @@ export default function OnboardingGuard({ mode = 'needs-onboarding' }) {
   const needsAssessmentMigration = ASSESSMENT_SETUP_STATES.includes(data?.state);
 
   if (mode === 'needs-onboarding') {
+    if (hasActiveCourse && !hasPendingEnrollment && !isCatalog) {
+      return <Navigate to="/dashboard" replace />;
+    }
+
     if (needsAssessmentMigration && location.pathname !== '/onboarding/level') {
       return <Navigate to="/onboarding/level" replace />;
     }
 
     if (data?.state === ONBOARDING_STATE.CATALOG_PENDING && !isCatalog) {
       return <Navigate to="/onboarding/catalog" replace />;
-    }
-
-    if (hasActiveCourse && !hasPendingEnrollment && !isCatalog) {
-      return <Navigate to="/dashboard" replace />;
     }
 
     if (ROADMAP_SETUP_STATES.includes(data?.state) && location.pathname !== '/onboarding/generating') {
