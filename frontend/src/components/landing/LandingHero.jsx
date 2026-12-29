@@ -28,9 +28,8 @@ export default function LandingHero() {
           Learn to code with a roadmap built around your level.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-          Choose a course or learning path, start at the right level, and learn
-          through structured lessons, quizzes, coding practice, mentor support,
-          interview preparation, and progress tracking.
+          Choose a course, start at the right level, and learn through structured
+          lessons, quizzes, coding practice, mentor support, and progress tracking.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/register" className="ui-button ui-button--primary px-6">
