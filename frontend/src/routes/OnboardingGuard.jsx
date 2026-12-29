@@ -46,7 +46,7 @@ export default function OnboardingGuard({ mode = 'needs-onboarding' }) {
     };
   }, [user?._id, user?.role, guardPath, loadAttempt]);
 
-  if (user?.role === 'admin') return <Navigate to="/admin" replace />;
+  if (user?.role === 'admin') return <Navigate to="/" replace />;
 
   if (isLoading || (mode === 'needs-onboarding' && checkedPath !== guardPath)) {
     return <Loader label="Checking onboarding status..." />;

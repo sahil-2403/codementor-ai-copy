@@ -4,7 +4,6 @@ import Loader from '../components/common/Loader.jsx';
 import PublicLayout from '../layouts/PublicLayout.jsx';
 import SiteLayout from '../layouts/SiteLayout.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
-import RoleRoute from './RoleRoute.jsx';
 import OnboardingGuard from './OnboardingGuard.jsx';
 
 const LandingPage = lazy(() => import('../pages/public/LandingPage.jsx'));
@@ -31,28 +30,6 @@ const PracticePage = lazy(() => import('../pages/learner/PracticePage.jsx'));
 const PracticeTaskPage = lazy(() => import('../pages/learner/PracticeTaskPage.jsx'));
 const InterviewPage = lazy(() => import('../pages/learner/InterviewPage.jsx'));
 
-const AdminDashboardPage = lazy(() => import('../pages/admin/AdminDashboardPage.jsx'));
-const AdminCatalogPage = lazy(() => import('../pages/admin/AdminCatalogPage.jsx'));
-const TechnologiesPage = lazy(() => import('../pages/admin/TechnologiesPage.jsx'));
-const TechnologyEditorPage = lazy(() => import('../pages/admin/TechnologyEditorPage.jsx'));
-const CoursesPage = lazy(() => import('../pages/admin/CoursesPage.jsx'));
-const CourseEditorPage = lazy(() => import('../pages/admin/CourseEditorPage.jsx'));
-const CourseWorkspacePage = lazy(() => import('../pages/admin/CourseWorkspacePage.jsx'));
-const LearningPathsPage = lazy(() => import('../pages/admin/LearningPathsPage.jsx'));
-const LearningPathEditorPage = lazy(() => import('../pages/admin/LearningPathEditorPage.jsx'));
-const CourseTopicsPage = lazy(() => import('../pages/admin/CourseTopicsPage.jsx'));
-const CourseTopicEditorPage = lazy(() => import('../pages/admin/CourseTopicEditorPage.jsx'));
-const CourseLessonsPage = lazy(() => import('../pages/admin/CourseLessonsPage.jsx'));
-const CourseLessonEditorPage = lazy(() => import('../pages/admin/CourseLessonEditorPage.jsx'));
-const QuestionsPage = lazy(() => import('../pages/admin/QuestionsPage.jsx'));
-const CourseQuestionBankPage = lazy(() => import('../pages/admin/CourseQuestionBankPage.jsx'));
-const CourseQuestionEditorPage = lazy(() => import('../pages/admin/CourseQuestionEditorPage.jsx'));
-const CourseInterviewQuestionsPage = lazy(() => import('../pages/admin/CourseInterviewQuestionsPage.jsx'));
-const CourseInterviewQuestionEditorPage = lazy(() => import('../pages/admin/CourseInterviewQuestionEditorPage.jsx'));
-const CoursePracticeTasksPage = lazy(() => import('../pages/admin/CoursePracticeTasksPage.jsx'));
-const CoursePracticeTaskEditorPage = lazy(() => import('../pages/admin/CoursePracticeTaskEditorPage.jsx'));
-const TemplatesPage = lazy(() => import('../pages/admin/TemplatesPage.jsx'));
-const TemplateEditorPage = lazy(() => import('../pages/admin/TemplateEditorPage.jsx'));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'));
 
 export default function AppRoutes() {
@@ -91,52 +68,7 @@ export default function AppRoutes() {
           </Route>
         </Route>
 
-        <Route element={<RoleRoute role="admin" />}>
-          <Route element={<SiteLayout />}>
-            <Route path="/admin" element={<AdminDashboardPage />} />
-            <Route path="/admin/catalog" element={<AdminCatalogPage />} />
 
-            <Route path="/admin/technologies" element={<TechnologiesPage />} />
-            <Route path="/admin/technologies/new" element={<TechnologyEditorPage />} />
-            <Route path="/admin/technologies/:technologyId/edit" element={<TechnologyEditorPage />} />
-
-            <Route path="/admin/courses" element={<CoursesPage />} />
-            <Route path="/admin/courses/new" element={<CourseEditorPage />} />
-            <Route path="/admin/courses/:courseId/edit" element={<CourseEditorPage />} />
-            <Route path="/admin/courses/:courseId/workspace" element={<CourseWorkspacePage />} />
-
-            <Route path="/admin/learning-paths" element={<LearningPathsPage />} />
-            <Route path="/admin/learning-paths/new" element={<LearningPathEditorPage />} />
-            <Route path="/admin/learning-paths/:pathId/edit" element={<LearningPathEditorPage />} />
-
-            <Route path="/admin/topics" element={<CourseTopicsPage />} />
-            <Route path="/admin/topics/new" element={<CourseTopicEditorPage />} />
-            <Route path="/admin/topics/:topicId/edit" element={<CourseTopicEditorPage />} />
-
-            <Route path="/admin/lessons" element={<CourseLessonsPage />} />
-            <Route path="/admin/lessons/new" element={<CourseLessonEditorPage />} />
-            <Route path="/admin/lessons/:lessonId/edit" element={<CourseLessonEditorPage />} />
-
-            <Route path="/admin/questions" element={<QuestionsPage />} />
-            <Route path="/admin/questions/quiz" element={<CourseQuestionBankPage bank="quiz" />} />
-            <Route path="/admin/questions/quiz/new" element={<CourseQuestionEditorPage bank="quiz" />} />
-            <Route path="/admin/questions/quiz/:questionId/edit" element={<CourseQuestionEditorPage bank="quiz" />} />
-            <Route path="/admin/questions/skill-checks" element={<CourseQuestionBankPage bank="skill_check" />} />
-            <Route path="/admin/questions/skill-checks/new" element={<CourseQuestionEditorPage bank="skill_check" />} />
-            <Route path="/admin/questions/skill-checks/:questionId/edit" element={<CourseQuestionEditorPage bank="skill_check" />} />
-            <Route path="/admin/questions/interview" element={<CourseInterviewQuestionsPage />} />
-            <Route path="/admin/questions/interview/new" element={<CourseInterviewQuestionEditorPage />} />
-            <Route path="/admin/questions/interview/:questionId/edit" element={<CourseInterviewQuestionEditorPage />} />
-
-            <Route path="/admin/practice-tasks" element={<CoursePracticeTasksPage />} />
-            <Route path="/admin/practice-tasks/new" element={<CoursePracticeTaskEditorPage />} />
-            <Route path="/admin/practice-tasks/:practiceTaskId/edit" element={<CoursePracticeTaskEditorPage />} />
-
-            <Route path="/admin/templates" element={<TemplatesPage />} />
-            <Route path="/admin/templates/new" element={<TemplateEditorPage />} />
-            <Route path="/admin/templates/:templateId/edit" element={<TemplateEditorPage />} />
-          </Route>
-        </Route>
       </Route>
 
       <Route

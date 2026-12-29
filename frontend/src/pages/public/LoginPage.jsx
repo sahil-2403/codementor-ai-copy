@@ -37,7 +37,7 @@ export default function LoginPage() {
   });
 
   const continueAfterLogin = async (user) => {
-    if (user.role === "admin") return navigate("/admin");
+    if (user.role === "admin") return navigate("/");
     const status = await onboardingApi.status();
     navigate(
       status?.nextPath ||
