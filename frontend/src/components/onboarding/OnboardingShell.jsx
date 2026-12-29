@@ -1,7 +1,7 @@
 import StepProgress from './StepProgress.jsx';
 import { onboardingSteps } from '../../constants/onboardingSteps.js';
 
-export default function OnboardingShell({ current, eyebrow, title, description, children, footer = null }) {
+export default function OnboardingShell({ current, eyebrow, title, description, children, footer = null, footerClassName = 'border-t border-border pt-5' }) {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 pb-6">
       <StepProgress steps={onboardingSteps} current={current} />
@@ -21,7 +21,7 @@ export default function OnboardingShell({ current, eyebrow, title, description, 
       </section>
 
       {footer ? (
-        <footer className="border-t border-border pt-5">
+        <footer className={footerClassName}>
           {footer}
         </footer>
       ) : null}
