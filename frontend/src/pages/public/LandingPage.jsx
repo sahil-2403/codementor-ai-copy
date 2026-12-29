@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Badge from "../../components/common/Badge.jsx";
 import Card from "../../components/common/Card.jsx";
 import LandingHero from "../../components/landing/LandingHero.jsx";
@@ -31,7 +31,7 @@ const practiceLoop = [
   ["Learn", "Understand the concept"],
   ["Quiz", "Check your knowledge"],
   ["Practice", "Use it in code"],
-    ["Review", "Focus on weak areas"],
+  ["Review", "Focus on weak areas"],
 ];
 
 export default function LandingPage() {

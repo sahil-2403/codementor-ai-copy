@@ -97,7 +97,7 @@ export default function LevelPage() {
     return (
       <EmptyState
         title="Choose what you want to learn first"
-        description="Select a course or complete learning path before choosing a level."
+        description="Select a course before choosing a level."
         actionLabel="Open learning catalog"
         onAction={() => navigate('/onboarding/catalog')}
       />
@@ -107,7 +107,7 @@ export default function LevelPage() {
     return (
       <EmptyState
         title="No learner levels are available"
-        description="This learning option is not ready to start yet."
+        description="This course is not ready to start yet."
         actionLabel="Choose another course"
         onAction={() => navigate('/onboarding/catalog')}
       />

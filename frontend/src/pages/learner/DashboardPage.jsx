@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
   BookOpenCheck,
   ClipboardCheck,
   Code2,
-  MessageSquareText,
   RefreshCw,
   Target
 } from 'lucide-react';
 import EmptyState from '../../components/common/EmptyState.jsx';
-import InlineAlert from '../../components/common/InlineAlert.jsx';
 import LevelBadge from '../../components/common/LevelBadge.jsx';
 import Loader from '../../components/common/Loader.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
@@ -25,7 +23,6 @@ const planIcons = {
   revision: RefreshCw,
   quiz: ClipboardCheck,
   practice: Code2,
-  interview: MessageSquareText,
   lesson: BookOpenCheck
 };
 
@@ -34,9 +31,11 @@ const getPlanIcon = (label = '') => {
   if (text.includes('revision') || text.includes('review')) return planIcons.revision;
   if (text.includes('quiz')) return planIcons.quiz;
   if (text.includes('practice')) return planIcons.practice;
-  if (text.includes('interview')) return planIcons.interview;
   return planIcons.lesson;
 };
+
+const getActionPath = (path) =>
+  typeof path === 'string' && !path.startsWith('/interview') ? path : '/roadmap';
 
 function OverviewStats({ stats }) {
   const items = [
@@ -109,7 +108,7 @@ function TodayPlan({ items = [] }) {
             return (
               <Link
                 key={`${item.label}-${item.title}-${index}`}
-                to={item.path || '/roadmap'}
+                to={getActionPath(item.path)}
                 className="flex items-center gap-3 py-3 first:pt-1 last:pb-0 hover:text-primary-strong"
               >
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-control bg-surface-secondary text-muted-foreground" aria-hidden="true">
@@ -145,7 +144,7 @@ function RecommendedActions({ items = [] }) {
             return (
               <Link
                 key={`${item.title}-${index}`}
-                to={item.actionPath || '/roadmap'}
+                to={getActionPath(item.actionPath)}
                 className="flex items-start gap-3 px-4 py-4 transition hover:bg-surface-secondary/50 sm:px-5"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-surface-secondary text-muted-foreground" aria-hidden="true">
