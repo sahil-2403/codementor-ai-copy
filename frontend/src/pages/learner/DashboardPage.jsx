@@ -109,14 +109,14 @@ function TodayPlan({ items = [] }) {
               <Link
                 key={`${item.label}-${item.title}-${index}`}
                 to={getActionPath(item.path)}
-                className="flex items-center gap-3 py-3 first:pt-1 last:pb-0 hover:text-primary-strong"
+                className="group -mx-2 flex items-center gap-3 rounded-control px-2 py-3 transition-colors hover:bg-surface-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 first:pt-2 last:pb-2"
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-control bg-surface-secondary text-muted-foreground" aria-hidden="true">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-control bg-surface-secondary text-muted-foreground transition-colors group-hover:bg-primary-soft group-hover:text-primary-strong" aria-hidden="true">
                   <Icon size={15} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-muted-foreground">{item.label || 'Learning'}</p>
-                  <p className="truncate text-sm font-semibold text-foreground">{item.title}</p>
+                  <p className="truncate text-sm font-semibold text-foreground transition-colors group-hover:text-primary-strong">{item.title}</p>
                 </div>
                 {Number(item.minutes) > 0 && <span className="text-xs font-semibold text-muted-foreground">{item.minutes} min</span>}
               </Link>
