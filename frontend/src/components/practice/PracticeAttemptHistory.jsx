@@ -1,4 +1,4 @@
-import { ChevronDown, Code2, FileText, Sparkles } from 'lucide-react';
+import { Code2, FileText, Sparkles } from 'lucide-react';
 import Badge from '../common/Badge.jsx';
 import Button from '../common/Button.jsx';
 import Card from '../common/Card.jsx';
@@ -28,7 +28,7 @@ export default function PracticeAttemptHistory({
     <Card variant="compact">
       <SectionHeader
         title="Attempt history"
-        description="Open an attempt to view your answer or ask the AI mentor for feedback."
+        description="View a submitted answer or ask the AI mentor for feedback."
       />
 
       {submissions.length ? (
@@ -43,7 +43,7 @@ export default function PracticeAttemptHistory({
 
             return (
               <article key={submission._id} className="rounded-control px-3 py-5 transition-colors hover:bg-surface-secondary/50 first:pt-3 last:pb-3">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="neutral">Attempt {submission.attemptNumber || '?'}</Badge>
@@ -54,44 +54,32 @@ export default function PracticeAttemptHistory({
                     <p className="mt-2 text-sm text-muted-foreground">Saved {formatDate(submission.createdAt)}</p>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2">
-                    <div className="flex flex-wrap justify-end gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      className="min-h-8 px-2.5 text-xs"
+                      onClick={() => {
+                        if (!isExpanded) onToggleSubmission(submission._id);
+                        onToggleAnswer(submission._id);
+                      }}
+                    >
+                      {answerVisible ? 'Hide answer' : 'View answer'}
+                    </Button>
+
+                    {canReview ? (
                       <Button
                         type="button"
                         variant="secondary"
-                        className="min-h-8 px-2.5 text-xs"
-                        onClick={() => {
-                          if (!isExpanded) onToggleSubmission(submission._id);
-                          onToggleAnswer(submission._id);
-                        }}
+                        className="min-h-8 border-primary/20 bg-primary-soft px-2.5 text-xs text-primary-strong hover:bg-primary-soft/70"
+                        onClick={() => onReview(submission._id)}
+                        isLoading={isReviewing}
+                        loadingLabel="Reviewing..."
                       >
-                        {answerVisible ? 'Hide answer' : 'View answer'}
+                        <Sparkles size={14} aria-hidden="true" />
+                        Mentor review
                       </Button>
-
-                      {canReview ? (
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          className="min-h-8 border-primary/20 bg-primary-soft px-2.5 text-xs text-primary-strong hover:bg-primary-soft/70"
-                          onClick={() => onReview(submission._id)}
-                          isLoading={isReviewing}
-                          loadingLabel="Reviewing..."
-                        >
-                          <Sparkles size={14} aria-hidden="true" />
-                          Mentor review
-                        </Button>
-                      ) : null}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onToggleSubmission(submission._id)}
-                      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border bg-surface text-muted-foreground transition hover:border-primary/30 hover:text-primary"
-                      aria-expanded={isExpanded}
-                      aria-label={`${isExpanded ? 'Collapse' : 'Expand'} attempt ${submission.attemptNumber || 'details'}`}
-                    >
-                      <ChevronDown size={18} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
-                    </button>
+                    ) : null}
                   </div>
                 </div>
 
