@@ -186,8 +186,8 @@ export default function RoadmapPage() {
         enrollmentId: completion.enrollmentId,
         level: completion.nextLevel
       });
-      notify.success(`${titleCase(completion.nextLevel)} level selected`);
       await onboardingApi.skipAssessment({ enrollmentId: completion.enrollmentId });
+      notify.success(`${titleCase(completion.nextLevel)} level selected`);
       navigate('/onboarding/generating');
     } catch (requestError) {
       notify.error(requestError.message || 'Could not start the next level');
