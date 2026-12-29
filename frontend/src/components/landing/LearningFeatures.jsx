@@ -2,9 +2,8 @@ import {
   BookOpenCheck,
   ChartNoAxesCombined,
   Code2,
-  FileCheck2,
   MessagesSquare,
-  Route
+  ClipboardCheck
 } from 'lucide-react';
 import Card from '../common/Card.jsx';
 
@@ -22,17 +21,12 @@ const features = [
   {
     title: 'Module quizzes',
     description: 'Check your understanding after roadmap modules and identify topics that deserve another review.',
-    icon: Route
+    icon: ClipboardCheck
   },
   {
     title: 'AI Mentor',
     description: 'Ask for simpler explanations, examples, interview definitions, or extra guidance without leaving your learning flow.',
     icon: MessagesSquare
-  },
-  {
-    title: 'Interview preparation',
-    description: 'Practice explaining technical concepts and compare your response with expected answers and available feedback.',
-    icon: FileCheck2
   },
   {
     title: 'Progress tracking',

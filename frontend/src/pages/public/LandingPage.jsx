@@ -5,27 +5,25 @@ import Card from "../../components/common/Card.jsx";
 import LandingHero from "../../components/landing/LandingHero.jsx";
 import LearningWorkflow from "../../components/landing/LearningWorkflow.jsx";
 import LearningFeatures from "../../components/landing/LearningFeatures.jsx";
-import PersonalizationPreview from "../../components/landing/PersonalizationPreview.jsx";
-import MultiCoursePreview from "../../components/landing/MultiCoursePreview.jsx";
 
 const levels = [
   {
     title: "Beginner",
-    badge: "No skill check required",
+    badge: "Start with the fundamentals",
     description:
       "Start from the fundamentals with a complete guided roadmap and clear lesson progression.",
   },
   {
     title: "Intermediate",
-    badge: "Skill check optional",
+    badge: "Build on your knowledge",
     description:
-      "Continue beyond the basics or take an optional skill check to identify gaps before moving forward.",
+      "Continue beyond the basics with focused lessons and practice.",
   },
   {
     title: "Advanced",
     badge: "Deeper practice",
     description:
-      "Focus on advanced concepts and interview preparation while keeping earlier levels available for revision.",
+      "Focus on advanced concepts and strengthen your understanding through practice.",
   },
 ];
 
@@ -33,8 +31,7 @@ const practiceLoop = [
   ["Learn", "Understand the concept"],
   ["Quiz", "Check your knowledge"],
   ["Practice", "Use it in code"],
-  ["Interview", "Explain it clearly"],
-  ["Review", "Focus on weak areas"],
+    ["Review", "Focus on weak areas"],
 ];
 
 export default function LandingPage() {
@@ -43,8 +40,6 @@ export default function LandingPage() {
       <LandingHero />
       <LearningWorkflow />
       <LearningFeatures />
-      <PersonalizationPreview />
-      <MultiCoursePreview />
 
       <section aria-labelledby="levels-title">
         <div className="max-w-3xl">
@@ -111,7 +106,7 @@ export default function LandingPage() {
         <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>
             <p className="text-sm font-semibold text-indigo-200">
-              Start with a clear learning path
+              Start with a clear learning plan
             </p>
             <h2
               id="cta-title"

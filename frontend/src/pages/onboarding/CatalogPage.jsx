@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Code2, Route, Search } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Check, Code2, Search } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
 import ErrorMessage from '../../components/common/ErrorMessage.jsx';
@@ -18,8 +18,8 @@ const categoryLabels = {
   mobile: 'Mobile',
   devops: 'DevOps',
   'data-ai': 'Data & AI',
-  interview: 'Interview preparation',
-  other: 'More courses'
+  interview: 'Other courses',
+  other: 'Other courses'
 };
 
 const categoryOrder = [
@@ -60,38 +60,24 @@ const technologyMarks = {
 const getTechnologyMark = (technology) => {
   const key = String(technology?.iconKey || technology?.slug || '').toLowerCase();
   if (technologyMarks[key]) return technologyMarks[key];
-
   const cleanName = String(technology?.name || '').replace(/[^a-z0-9]/gi, '');
   return cleanName.slice(0, 2).toUpperCase();
 };
 
-const getEnrollmentKey = (enrollment) => {
-  if (enrollment?.type === 'learning_path' && enrollment.learningPath?._id) {
-    return `learning_path:${enrollment.learningPath._id}`;
-  }
-  if (enrollment?.course?._id) return `course:${enrollment.course._id}`;
-  return '';
-};
-
-function OfferingCard({ type, offering, selected, enrolled = false, onSelect }) {
-  const active = selected?.type === type && selected?.id === offering._id;
-  const isPath = type === 'learning_path';
-  const primaryTechnology = offering.primaryTechnology || offering.technologies?.[0];
-  const technologyMark = getTechnologyMark(primaryTechnology);
+function CourseCard({ course, selected, onSelect }) {
+  const active = selected?._id === course._id;
+  const technology = course.primaryTechnology || course.technologies?.[0];
 
   return (
     <button
       type="button"
-      disabled={enrolled}
       aria-pressed={active}
-      onClick={() => onSelect({ type, id: offering._id, title: offering.title })}
+      onClick={() => onSelect(course)}
       className={cn(
         'relative min-h-[176px] w-[250px] shrink-0 rounded-panel border p-5 text-left transition sm:w-[280px]',
-        enrolled
-          ? 'cursor-not-allowed border-border bg-surface-secondary/55 opacity-80'
-          : active
-            ? 'border-primary bg-primary-soft/55 shadow-sm'
-            : 'border-border bg-surface hover:border-primary/30 hover:shadow-sm'
+        active
+          ? 'border-primary bg-primary-soft/55 shadow-sm'
+          : 'border-border bg-surface hover:border-primary/30 hover:shadow-sm'
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -100,32 +86,26 @@ function OfferingCard({ type, offering, selected, enrolled = false, onSelect }) 
             'grid h-11 w-11 place-items-center rounded-surface text-base font-extrabold tracking-tight',
             active ? 'bg-primary text-white' : 'bg-surface-secondary text-primary-strong'
           )}
-          title={isPath ? 'Learning path' : primaryTechnology?.name || 'Course technology'}
+          title={technology?.name || 'Course technology'}
           aria-hidden="true"
         >
-          {isPath ? <Route size={19} /> : technologyMark || <Code2 size={19} />}
+          {getTechnologyMark(technology) || <Code2 size={19} />}
         </span>
-
-        {enrolled ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-bold text-success">
-            <Check size={13} aria-hidden="true" /> Enrolled
-          </span>
-        ) : active ? (
+        {active ? (
           <span className="grid h-6 w-6 place-items-center rounded-full bg-primary text-white" aria-hidden="true">
             <Check size={14} />
           </span>
         ) : null}
       </div>
-
-      <h3 className="mt-4 text-lg font-bold text-foreground">{offering.title}</h3>
+      <h3 className="mt-4 text-lg font-bold text-foreground">{course.title}</h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        {offering.description || (isPath ? 'Follow an ordered set of courses.' : 'Build skills through this course.')}
+        {course.description || 'Build your skills through focused lessons and practice.'}
       </p>
     </button>
   );
 }
 
-function OfferingRow({ title, children, id }) {
+function CourseRow({ title, children, id }) {
   return (
     <section aria-labelledby={id} className="space-y-3">
       <h2 id={id} className="text-lg font-bold text-foreground sm:text-xl">{title}</h2>
@@ -136,14 +116,11 @@ function OfferingRow({ title, children, id }) {
 
 export default function CatalogPage() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const isNewEnrollment = new URLSearchParams(location.search).get('new') === 'true';
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
-  const [enrollments, setEnrollments] = useState([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [catalog, setCatalog] = useState({ technologies: [], courses: [], learningPaths: [] });
+  const [courses, setCourses] = useState([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -153,40 +130,13 @@ export default function CatalogPage() {
     let active = true;
     setCatalogLoading(true);
     setCatalogError(null);
-    if (isNewEnrollment) setSelected(null);
 
-    const contextRequest = isNewEnrollment
-      ? onboardingApi.enrollments()
-      : onboardingApi.status();
-
-    Promise.all([onboardingApi.catalog(), contextRequest])
-      .then(([catalogResult, context]) => {
+    Promise.all([onboardingApi.catalog(), onboardingApi.status()])
+      .then(([catalog, status]) => {
         if (!active) return;
-        setCatalog(catalogResult || { technologies: [], courses: [], learningPaths: [] });
-
-        if (isNewEnrollment) {
-          setEnrollments(context?.enrollments || []);
-          return;
-        }
-
-        const enrollment = context?.currentEnrollment;
-        let restored = null;
-
-        if (enrollment?.type === 'learning_path' && enrollment.learningPath?._id) {
-          restored = {
-            type: 'learning_path',
-            id: enrollment.learningPath._id,
-            title: enrollment.learningPath.title
-          };
-        } else if (enrollment?.course?._id) {
-          restored = {
-            type: 'course',
-            id: enrollment.course._id,
-            title: enrollment.course.title
-          };
-        }
-
-        if (restored) setSelected((current) => current || restored);
+        setCourses(catalog?.courses || []);
+        const currentCourse = status?.currentEnrollment?.course;
+        if (currentCourse?._id) setSelected(currentCourse);
       })
       .catch((requestError) => {
         if (active) setCatalogError(requestError);
@@ -198,14 +148,9 @@ export default function CatalogPage() {
     return () => {
       active = false;
     };
-  }, [isNewEnrollment, loadAttempt]);
+  }, [loadAttempt]);
 
-  const enrolledKeys = useMemo(
-    () => new Set(enrollments.map(getEnrollmentKey).filter(Boolean)),
-    [enrollments]
-  );
-
-  const visibleCourses = useMemo(() => catalog.courses.filter((course) => {
+  const visibleCourses = useMemo(() => courses.filter((course) => {
     if (!normalizedSearch) return true;
     const haystack = [
       course.title,
@@ -214,18 +159,7 @@ export default function CatalogPage() {
       ...(course.technologies || []).flatMap((technology) => [technology.name, technology.slug, technology.type])
     ].join(' ').toLowerCase();
     return haystack.includes(normalizedSearch);
-  }), [catalog.courses, normalizedSearch]);
-
-  const visiblePaths = useMemo(() => catalog.learningPaths.filter((path) => {
-    if (!normalizedSearch) return true;
-    const haystack = [
-      path.title,
-      path.description,
-      path.category,
-      ...(path.technologies || []).flatMap((technology) => [technology.name, technology.slug, technology.type])
-    ].join(' ').toLowerCase();
-    return haystack.includes(normalizedSearch);
-  }), [catalog.learningPaths, normalizedSearch]);
+  }), [courses, normalizedSearch]);
 
   const groupedCourses = useMemo(() => categoryOrder
     .map((category) => ({
@@ -235,29 +169,24 @@ export default function CatalogPage() {
     .filter((group) => group.courses.length), [visibleCourses]);
 
   const continueNext = async () => {
-    if (!selected) return;
-
+    if (!selected?._id) return;
     try {
       setSaving(true);
       setError('');
-      await onboardingApi.selectOffering(
-        selected.type === 'course'
-          ? { type: 'course', courseId: selected.id }
-          : { type: 'learning_path', learningPathId: selected.id }
-      );
+      await onboardingApi.selectOffering({ type: 'course', courseId: selected._id });
       navigate('/onboarding/level');
-    } catch (err) {
-      setError(err?.message || 'Could not save your learning choice.');
+    } catch (requestError) {
+      setError(requestError?.message || 'Could not save your course selection.');
     } finally {
       setSaving(false);
     }
   };
 
-  if (catalogLoading) return <Loader label="Loading learning catalog..." />;
+  if (catalogLoading) return <Loader label="Loading courses..." />;
   if (catalogError) {
     return (
       <EmptyState
-        title="Learning catalog could not load"
+        title="Course catalog could not load"
         description={catalogError.message}
         actionLabel="Try again"
         onAction={() => setLoadAttempt((value) => value + 1)}
@@ -268,15 +197,13 @@ export default function CatalogPage() {
   return (
     <OnboardingShell
       current="catalog"
-      eyebrow={isNewEnrollment ? 'New enrollment' : 'Course selection'}
-      title={isNewEnrollment ? 'Choose another course to learn' : 'Choose what you want to learn'}
-      description={isNewEnrollment
-        ? 'Select a new course or learning path. Your existing course progress will stay saved.'
-        : 'Select a course or complete learning path to get started.'}
+      eyebrow="Course selection"
+      title="Choose what you want to learn"
+      description="Select one course to build a focused learning roadmap."
       footer={
         <div className="flex items-center justify-end gap-4 sm:justify-between">
           <p className="hidden text-sm text-muted-foreground sm:block">
-            {selected ? `Selected: ${selected.title}` : 'Choose one option to continue.'}
+            {selected ? `Selected: ${selected.title}` : 'Choose one course to continue.'}
           </p>
           <Button
             type="button"
@@ -292,7 +219,6 @@ export default function CatalogPage() {
       }
     >
       <ErrorMessage message={error} />
-
       <div className="relative w-full">
         <Search
           size={18}
@@ -309,41 +235,24 @@ export default function CatalogPage() {
         />
       </div>
 
-      {visiblePaths.length ? (
-        <OfferingRow title="Complete paths" id="complete-paths">
-          {visiblePaths.map((path) => (
-            <OfferingCard
-              key={path._id}
-              type="learning_path"
-              offering={path}
-              selected={selected}
-              enrolled={isNewEnrollment && enrolledKeys.has(`learning_path:${path._id}`)}
-              onSelect={setSelected}
-            />
-          ))}
-        </OfferingRow>
-      ) : null}
-
       {groupedCourses.map((group) => (
-        <OfferingRow
+        <CourseRow
           key={group.category}
           title={categoryLabels[group.category] || 'Courses'}
           id={`course-category-${group.category}`}
         >
           {group.courses.map((course) => (
-            <OfferingCard
+            <CourseCard
               key={course._id}
-              type="course"
-              offering={course}
+              course={course}
               selected={selected}
-              enrolled={isNewEnrollment && enrolledKeys.has(`course:${course._id}`)}
               onSelect={setSelected}
             />
           ))}
-        </OfferingRow>
+        </CourseRow>
       ))}
 
-      {!visibleCourses.length && !visiblePaths.length ? (
+      {!visibleCourses.length ? (
         <div className="rounded-panel border border-dashed border-border px-5 py-8 text-center">
           <p className="font-semibold text-foreground">No matching courses found</p>
           <p className="mt-1 text-sm text-muted-foreground">Try another course, language, or technology name.</p>

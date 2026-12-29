@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, RotateCw, XCircle } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Button from '../../components/common/Button.jsx';
 import ErrorMessage from '../../components/common/ErrorMessage.jsx';
 import Loader from '../../components/common/Loader.jsx';
@@ -9,9 +9,7 @@ import { onboardingApi } from '../../api/onboardingApi.js';
 import { roadmapApi } from '../../api/roadmapApi.js';
 
 export default function GeneratingPage() {
-  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const isPersonalizeFlow = searchParams.get('personalize') === 'true';
   const [onboarding, setOnboarding] = useState(null);
   const [onboardingLoading, setOnboardingLoading] = useState(true);
   const [onboardingError, setOnboardingError] = useState(null);
@@ -21,7 +19,6 @@ export default function GeneratingPage() {
   const [showSlowHint, setShowSlowHint] = useState(false);
 
   const enrollment = onboarding?.currentEnrollment;
-  const offering = enrollment?.type === 'learning_path' ? enrollment?.learningPath : enrollment?.course;
   const currentCourse = enrollment?.currentCourse || enrollment?.course;
 
   useEffect(() => {
@@ -76,8 +73,8 @@ export default function GeneratingPage() {
       return;
     }
 
-    if (!enrollment?._id) {
-      setLocalError('Choose a course or learning path before creating a roadmap.');
+    if (!enrollment?._id || !enrollment?.course) {
+      setLocalError('Choose a course before creating a roadmap.');
       return;
     }
 
@@ -140,7 +137,7 @@ export default function GeneratingPage() {
       current="roadmap"
       eyebrow="Roadmap"
       title="Preparing your learning plan"
-      description={`We’re preparing ${offering?.title || currentCourse?.title || 'your selected course'} using your saved setup.`}
+      description={`We’re preparing ${currentCourse?.title || 'your selected course'} using your saved setup.`}
     >
       <div className="grid min-h-[360px] place-items-center text-center">
         <div className="max-w-lg">
@@ -172,9 +169,6 @@ export default function GeneratingPage() {
             ) : null}
             {!displayedError && !generating && onboarding?.state === 'completed' ? (
               <Button onClick={() => navigate('/dashboard', { replace: true })}>Open dashboard</Button>
-            ) : null}
-            {isPersonalizeFlow && displayedError ? (
-              <Button variant="secondary" onClick={() => navigate('/dashboard')}>Back to dashboard</Button>
             ) : null}
           </div>
         </div>

@@ -27,7 +27,7 @@ export default function LevelPage() {
   const [saving, setSaving] = useState(false);
 
   const enrollment = data?.currentEnrollment;
-  const offering = enrollment?.type === 'learning_path' ? enrollment?.learningPath : enrollment?.course;
+  const offering = enrollment?.course;
   const availableLevels = offering?.availableLevels || [];
   const visibleLevels = useMemo(
     () => levels.filter((level) => availableLevels.includes(level.key)),

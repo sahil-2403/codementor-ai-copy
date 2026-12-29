@@ -1,19 +1,19 @@
 const steps = [
   {
     title: 'Choose what to learn',
-    description: 'Select a course or structured learning path from the catalog.'
+    description: 'Select one course from the catalog.'
   },
   {
     title: 'Start at your level',
-    description: 'Choose Beginner, Intermediate, or Advanced. Higher levels can optionally use a skill check to find gaps.'
+    description: 'Choose Beginner, Intermediate, or Advanced based on your current experience.'
   },
   {
     title: 'Follow your roadmap',
-    description: 'Work through lessons and quizzes in a clear sequence, with verified weak areas highlighted when available.'
+    description: 'Work through lessons and quizzes in a clear sequence.'
   },
   {
     title: 'Practice and improve',
-    description: 'Reinforce each course with coding practice, interview questions, Mentor support, and progress tracking.'
+    description: 'Reinforce your learning with coding practice, Mentor support, and progress tracking.'
   }
 ];
 

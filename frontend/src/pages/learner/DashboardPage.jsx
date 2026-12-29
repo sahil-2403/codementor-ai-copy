@@ -17,9 +17,7 @@ import Loader from '../../components/common/Loader.jsx';
 import PageHeader from '../../components/common/PageHeader.jsx';
 import PageShell from '../../components/common/PageShell.jsx';
 import StatusPill from '../../components/common/StatusPill.jsx';
-import CourseSwitcher from '../../components/dashboard/CourseSwitcher.jsx';
 import CourseProgress from '../../components/progress/CourseProgress.jsx';
-import { onboardingApi } from '../../api/onboardingApi.js';
 import { progressApi } from '../../api/progressApi.js';
 import { useAuth } from '../../hooks/useAuth.js';
 
@@ -175,11 +173,8 @@ function RecommendedActions({ items = [] }) {
 }
 
 export default function DashboardPage() {
-  const navigate = useNavigate();
   const { user } = useAuth();
   const [data, setData] = useState(null);
-  const [enrollments, setEnrollments] = useState(null);
-  const [enrollmentError, setEnrollmentError] = useState('');
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -188,8 +183,6 @@ export default function DashboardPage() {
     let active = true;
     setIsLoading(true);
     setError(null);
-    setEnrollments(null);
-    setEnrollmentError('');
 
     progressApi.dashboard()
       .then((dashboardData) => {
@@ -202,25 +195,10 @@ export default function DashboardPage() {
         if (active) setIsLoading(false);
       });
 
-    onboardingApi.enrollments()
-      .then((enrollmentData) => {
-        if (active) setEnrollments(enrollmentData?.enrollments || []);
-      })
-      .catch((requestError) => {
-        if (!active) return;
-        setEnrollments([]);
-        setEnrollmentError(requestError?.message || 'Could not load your enrolled courses.');
-      });
-
     return () => {
       active = false;
     };
   }, [loadAttempt]);
-
-  const switchEnrollment = async (enrollment) => {
-    await onboardingApi.switchEnrollment(enrollment._id);
-    setLoadAttempt((value) => value + 1);
-  };
 
   if (isLoading) return <Loader label="Loading dashboard..." />;
   if (error) {
@@ -238,8 +216,6 @@ export default function DashboardPage() {
       <EmptyState
         title="No active roadmap yet"
         description="Complete your setup to create a learning roadmap."
-        actionLabel="Continue setup"
-        onAction={() => navigate('/onboarding/catalog')}
       />
     );
   }
@@ -258,18 +234,6 @@ export default function DashboardPage() {
 
   return (
     <PageShell className="space-y-5 pb-6">
-      {enrollmentError ? (
-        <InlineAlert tone="warning" title="Course switching is temporarily unavailable">
-          {enrollmentError} Your dashboard and current learning progress are still available.
-        </InlineAlert>
-      ) : enrollments ? (
-        <CourseSwitcher
-          enrollments={enrollments}
-          onSwitch={switchEnrollment}
-          onEnroll={() => navigate('/onboarding/catalog?new=true')}
-        />
-      ) : null}
-
       <PageHeader
         variant="compact"
         eyebrow={`Roadmap version ${stats.roadmapVersion || course.version || 1}`}
