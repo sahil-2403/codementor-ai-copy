@@ -1,0 +1,142 @@
+import dotenv from 'dotenv';
+import { z } from 'zod';
+
+dotenv.config();
+
+const emptyToUndefined = (value) =>
+  value === undefined || value === null || value === '' ? undefined : value;
+
+const envBoolean = (defaultValue = false) =>
+  z.preprocess((value) => {
+    const normalized = emptyToUndefined(value);
+    if (normalized === undefined) return defaultValue;
+    if (typeof normalized === 'boolean') return normalized;
+    if (typeof normalized === 'string') {
+      const candidate = normalized.trim().toLowerCase();
+      if (['true', '1', 'yes', 'on'].includes(candidate)) return true;
+      if (['false', '0', 'no', 'off'].includes(candidate)) return false;
+    }
+    return normalized;
+  }, z.boolean());
+
+const optionalString = z.preprocess(emptyToUndefined, z.string().min(1).optional());
+const optionalEmail = z.preprocess(emptyToUndefined, z.string().email().optional());
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+  CLIENT_URL: z.string().url().default('http://localhost:5173'),
+  ALLOWED_ORIGINS: z.string().optional().default(''),
+  GOOGLE_CLIENT_ID: optionalString,
+  MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
+  JWT_ACCESS_SECRET: z.string().min(1, 'JWT_ACCESS_SECRET is required'),
+  JWT_REFRESH_SECRET: z.string().min(1, 'JWT_REFRESH_SECRET is required'),
+  JWT_ACCESS_EXPIRES_IN: z.string().min(1).default('15m'),
+  JWT_REFRESH_EXPIRES_IN: z.string().min(1).default('7d'),
+  COOKIE_SECURE: envBoolean(false),
+  COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+  COOKIE_DOMAIN: optionalString,
+  TRUST_PROXY: z.string().optional().default('false'),
+  API_RATE_LIMIT: z.coerce.number().int().positive().default(300),
+  AUTH_RATE_LIMIT: z.coerce.number().int().positive().default(8),
+  REGISTER_RATE_LIMIT: z.coerce.number().int().positive().default(10),
+  PASSWORD_RESET_RATE_LIMIT: z.coerce.number().int().positive().default(5),
+  AI_ROUTE_RATE_LIMIT: z.coerce.number().int().positive().default(40),
+  ADMIN_WRITE_RATE_LIMIT: z.coerce.number().int().positive().default(80),
+  ENABLE_AI: envBoolean(false),
+  GEMINI_API_KEY: optionalString,
+  GEMINI_MODEL: z.string().min(1).default('gemini-1.5-flash'),
+  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+  DAILY_MENTOR_LIMIT: z.coerce.number().int().positive().default(10),
+  DAILY_ROADMAP_LIMIT: z.coerce.number().int().positive().default(1),
+  DAILY_QUIZ_EXPLANATION_LIMIT: z.coerce.number().int().positive().default(3),
+  WEEKLY_REPORT_LIMIT: z.coerce.number().int().positive().default(1),
+  DAILY_PRACTICE_REVIEW_LIMIT: z.coerce.number().int().positive().default(5),
+  DAILY_INTERVIEW_FEEDBACK_LIMIT: z.coerce.number().int().positive().default(5),
+  MAX_MENTOR_PROMPT_CHARS: z.coerce.number().int().positive().default(1000),
+  MAX_PRACTICE_CODE_CHARS: z.coerce.number().int().positive().default(15000),
+  MAX_PRACTICE_EXPLANATION_CHARS: z.coerce.number().int().positive().default(4000),
+  MAX_INTERVIEW_ANSWER_CHARS: z.coerce.number().int().positive().default(3000),
+  MAX_AI_CONTEXT_CHARS: z.coerce.number().int().positive().default(5000),
+  EMAIL_ENABLED: envBoolean(false),
+  BREVO_API_KEY: optionalString,
+  EMAIL_FROM_NAME: z.string().min(1).default('CodeMentor AI'),
+  EMAIL_FROM_ADDRESS: optionalEmail,
+  EMAIL_REPLY_TO: optionalEmail,
+  ALLOW_DEV_EMAIL_LOG: envBoolean(true)
+}).superRefine((values, context) => {
+  const origins = (values.ALLOWED_ORIGINS || values.CLIENT_URL)
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  origins.forEach((origin) => {
+    if (!z.string().url().safeParse(origin).success) {
+      context.addIssue({ code: z.ZodIssueCode.custom, path: ['ALLOWED_ORIGINS'], message: `Invalid allowed origin: ${origin}` });
+    }
+  });
+
+  if (values.COOKIE_SAME_SITE === 'none' && !values.COOKIE_SECURE) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['COOKIE_SECURE'], message: 'COOKIE_SECURE must be true when COOKIE_SAME_SITE is none' });
+  }
+
+  if (values.ENABLE_AI && !values.GEMINI_API_KEY) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['GEMINI_API_KEY'], message: 'GEMINI_API_KEY is required when ENABLE_AI is true' });
+  }
+
+  if (values.EMAIL_ENABLED) {
+    [['BREVO_API_KEY', values.BREVO_API_KEY], ['EMAIL_FROM_ADDRESS', values.EMAIL_FROM_ADDRESS]].forEach(([field, value]) => {
+      if (!value) context.addIssue({ code: z.ZodIssueCode.custom, path: [field], message: `${field} is required when EMAIL_ENABLED is true` });
+    });
+  }
+});
+
+const result = envSchema.safeParse(process.env);
+if (!result.success) {
+  const details = result.error.issues.map((issue) => `${issue.path.join('.') || 'environment'}: ${issue.message}`).join('\n');
+  throw new Error(`Invalid environment configuration:\n${details}`);
+}
+
+const values = result.data;
+const parseTrustProxy = (value) => {
+  const normalized = String(value).trim().toLowerCase();
+  if (normalized === 'true') return true;
+  if (normalized === 'false' || normalized === '') return false;
+  if (/^\d+$/.test(normalized)) return Number(normalized);
+  return value;
+};
+
+export const env = Object.freeze({
+  nodeEnv: values.NODE_ENV,
+  isDevelopment: values.NODE_ENV === 'development',
+  isTest: values.NODE_ENV === 'test',
+  isProduction: values.NODE_ENV === 'production',
+  port: values.PORT,
+  clientUrl: values.CLIENT_URL,
+  allowedOrigins: Object.freeze((values.ALLOWED_ORIGINS || values.CLIENT_URL).split(',').map((origin) => origin.trim()).filter(Boolean)),
+  googleClientId: values.GOOGLE_CLIENT_ID,
+  mongoUri: values.MONGO_URI,
+  jwtAccessSecret: values.JWT_ACCESS_SECRET,
+  jwtRefreshSecret: values.JWT_REFRESH_SECRET,
+  jwtAccessExpiresIn: values.JWT_ACCESS_EXPIRES_IN,
+  jwtRefreshExpiresIn: values.JWT_REFRESH_EXPIRES_IN,
+  cookieSecure: values.COOKIE_SECURE,
+  cookieSameSite: values.COOKIE_SAME_SITE,
+  cookieDomain: values.COOKIE_DOMAIN,
+  trustProxy: parseTrustProxy(values.TRUST_PROXY),
+  rateLimits: Object.freeze({ api: values.API_RATE_LIMIT, auth: values.AUTH_RATE_LIMIT, register: values.REGISTER_RATE_LIMIT, passwordReset: values.PASSWORD_RESET_RATE_LIMIT, aiRoute: values.AI_ROUTE_RATE_LIMIT, adminWrite: values.ADMIN_WRITE_RATE_LIMIT }),
+  enableAi: values.ENABLE_AI,
+  geminiApiKey: values.GEMINI_API_KEY,
+  geminiModel: values.GEMINI_MODEL,
+  aiTimeoutMs: values.AI_TIMEOUT_MS,
+  aiLimits: Object.freeze({ mentor: values.DAILY_MENTOR_LIMIT, roadmap: values.DAILY_ROADMAP_LIMIT, quizExplanation: values.DAILY_QUIZ_EXPLANATION_LIMIT, weeklyReport: values.WEEKLY_REPORT_LIMIT, practiceReview: values.DAILY_PRACTICE_REVIEW_LIMIT, interviewFeedback: values.DAILY_INTERVIEW_FEEDBACK_LIMIT }),
+  aiInputLimits: Object.freeze({ mentorPromptChars: values.MAX_MENTOR_PROMPT_CHARS, practiceCodeChars: values.MAX_PRACTICE_CODE_CHARS, practiceExplanationChars: values.MAX_PRACTICE_EXPLANATION_CHARS, interviewAnswerChars: values.MAX_INTERVIEW_ANSWER_CHARS, contextChars: values.MAX_AI_CONTEXT_CHARS }),
+  emailEnabled: values.EMAIL_ENABLED,
+  brevoApiKey: values.BREVO_API_KEY,
+  emailFromName: values.EMAIL_FROM_NAME,
+  emailFromAddress: values.EMAIL_FROM_ADDRESS,
+  emailReplyTo: values.EMAIL_REPLY_TO,
+  allowDevEmailLog: values.ALLOW_DEV_EMAIL_LOG
+});
+
+export const isGeminiAvailable = () => env.enableAi && Boolean(env.geminiApiKey);

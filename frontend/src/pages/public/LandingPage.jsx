@@ -1,0 +1,132 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import Badge from "../../components/common/Badge.jsx";
+import Card from "../../components/common/Card.jsx";
+import LandingHero from "../../components/landing/LandingHero.jsx";
+import LearningWorkflow from "../../components/landing/LearningWorkflow.jsx";
+import LearningFeatures from "../../components/landing/LearningFeatures.jsx";
+
+const levels = [
+  {
+    title: "Beginner",
+    badge: "Start with the fundamentals",
+    description:
+      "Start from the fundamentals with a complete guided roadmap and clear lesson progression.",
+  },
+  {
+    title: "Intermediate",
+    badge: "Build on your knowledge",
+    description:
+      "Continue beyond the basics with focused lessons and practice.",
+  },
+  {
+    title: "Advanced",
+    badge: "Deeper practice",
+    description:
+      "Focus on advanced concepts and strengthen your understanding through practice.",
+  },
+];
+
+const practiceLoop = [
+  ["Learn", "Understand the concept"],
+  ["Quiz", "Check your knowledge"],
+  ["Practice", "Use it in code"],
+  ["Review", "Focus on weak areas"],
+];
+
+export default function LandingPage() {
+  return (
+    <div className="space-y-20 pb-8">
+      <LandingHero />
+      <LearningWorkflow />
+      <LearningFeatures />
+
+      <section aria-labelledby="levels-title">
+        <div className="max-w-3xl">
+          <p className="ui-eyebrow">Choose your starting point</p>
+          <h2 id="levels-title" className="ui-page-title">
+            A roadmap for every experience level
+          </h2>
+          <p className="ui-page-description">
+            Start where your current knowledge makes sense and keep previous
+            learning available as you progress.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          {levels.map(({ title, badge, description }) => (
+            <Card key={title} className="shadow-sm">
+              <Badge variant="neutral">{badge}</Badge>
+              <h3 className="mt-4 text-2xl font-bold text-foreground">
+                {title}
+              </h3>
+              <p className="mt-3 leading-7 text-muted-foreground">
+                {description}
+              </p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="rounded-panel border border-border bg-surface p-6 shadow-soft sm:p-8"
+        aria-labelledby="practice-loop-title"
+      >
+        <div className="max-w-3xl">
+          <p className="ui-eyebrow">Build useful learning habits</p>
+          <h2 id="practice-loop-title" className="ui-page-title">
+            Turn understanding into real practice
+          </h2>
+          <p className="ui-page-description">
+            CodeMentor connects learning, checking, applying, explaining, and
+            reviewing so each course becomes more than a list of lessons.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {practiceLoop.map(([title, description], index) => (
+            <div
+              key={title}
+              className="relative rounded-surface border border-border bg-surface-secondary p-4"
+            >
+              <span className="text-xs font-bold text-primary">
+                0{index + 1}
+              </span>
+              <h3 className="mt-2 font-bold text-foreground">{title}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="overflow-hidden rounded-panel bg-foreground p-7 text-white shadow-panel sm:p-10"
+        aria-labelledby="cta-title"
+      >
+        <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="text-sm font-semibold text-indigo-200">
+              Start with a clear learning plan
+            </p>
+            <h2
+              id="cta-title"
+              className="mt-2 text-3xl font-bold text-white sm:text-4xl"
+            >
+              Ready to build your first roadmap?
+            </h2>
+            <p className="mt-3 max-w-2xl leading-7 text-slate-300">
+              Choose what you want to learn, select your level, and start with
+              the next lesson that matters.
+            </p>
+          </div>
+          <Link
+            to="/register"
+            className="ui-button border-white bg-white px-6 text-foreground hover:bg-slate-100"
+          >
+            Create free account <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
