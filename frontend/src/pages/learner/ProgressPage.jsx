@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BarChart3 } from 'lucide-react';
 import Loader from '../../components/common/Loader.jsx';
 import Button from '../../components/common/Button.jsx';

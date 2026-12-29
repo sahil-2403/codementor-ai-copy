@@ -2,10 +2,9 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 
 export default function NotFoundPage() {
-  const { isAuthenticated, user } = useAuth();
-  const isAdmin = user?.role === 'admin';
-  const destination = !isAuthenticated ? '/' : isAdmin ? '/admin' : '/dashboard';
-  const actionLabel = !isAuthenticated ? 'Back to home' : isAdmin ? 'Back to admin' : 'Back to dashboard';
+  const { isAuthenticated } = useAuth();
+  const destination = isAuthenticated ? '/dashboard' : '/';
+  const actionLabel = isAuthenticated ? 'Back to dashboard' : 'Back to home';
 
   return <main className="page-shell grid min-h-[70vh] place-items-center">
     <section className="ui-card w-full max-w-xl text-center">
