@@ -589,3 +589,78 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
     margin-top: 1rem;
   }
 }
+
+
+/* Compact desktop registration form: fit the full form below the site navbar. */
+@media (min-width: 1024px) {
+  .register-page {
+    min-height: calc(100svh - 4rem);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .register-layout {
+    min-height: calc(100svh - 5rem);
+  }
+
+  .register-layout > section {
+    padding: 1.25rem 2.5rem;
+  }
+
+  .register-form-content {
+    max-width: 36rem;
+  }
+
+  .register-layout > section > div > header {
+    margin-bottom: 0.85rem;
+  }
+
+  .register-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 0.7rem;
+  }
+
+  .register-fields-grid > label {
+    min-width: 0;
+  }
+
+  .register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .register-form .ui-field-control,
+  .register-form .ui-input-shell input {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .register-form .ui-input-action {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .register-layout > section > div > div[aria-live="polite"] {
+    margin-bottom: 0.35rem;
+  }
+
+  .register-layout > section > div > div[aria-hidden="true"] {
+    margin-top: 0.65rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .register-layout > section > div > p:last-child {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .register-fields-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+}
