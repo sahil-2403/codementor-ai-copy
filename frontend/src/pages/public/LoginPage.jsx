@@ -4,10 +4,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LogIn } from "lucide-react";
 import Button from "../../components/common/Button.jsx";
-import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 import Input from "../../components/common/Input.jsx";
-import AuthNotice from "../../components/auth/AuthNotice.jsx";
 import AuthShell from "../../components/auth/AuthShell.jsx";
+import AuthFeedback from "../../components/auth/AuthFeedback.jsx";
 import GoogleAuthButton from "../../components/auth/GoogleAuthButton.jsx";
 import PasswordInput from "../../components/form/PasswordInput.jsx";
 import { authApi } from "../../api/authApi.js";
@@ -46,6 +45,7 @@ export default function LoginPage() {
   };
 
   const submit = async (values) => {
+    clearErrors("root");
     try {
       const user = await login(values);
       await continueAfterLogin(user);
@@ -89,24 +89,19 @@ export default function LoginPage() {
         </div>
       }
     >
-      <div className="space-y-2">
-        {logoutMessage && (
-          <AuthNotice tone="success">{logoutMessage}</AuthNotice>
-        )}
-        {verified && (
-          <AuthNotice tone="success">
-            Email verified. You can now log in.
-          </AuthNotice>
-        )}
-        {reset && (
-          <AuthNotice tone="success">
-            Password reset successfully. Log in with your new password.
-          </AuthNotice>
-        )}
-      </div>
-
       <div className="mt-4 justify-center items-center overflow-hidden">
-        <ErrorMessage message={errors.root?.message} />
+        <AuthFeedback
+          message={
+            errors.root?.message ||
+            logoutMessage ||
+            (verified
+              ? "Email verified. You can now log in."
+              : reset
+                ? "Password reset successfully. Log in with your new password."
+                : "")
+          }
+          tone={errors.root?.message ? "error" : "success"}
+        />
         <GoogleAuthButton
           text="signin_with"
           onCredential={handleGoogleCredential}
