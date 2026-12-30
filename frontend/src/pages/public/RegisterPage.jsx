@@ -132,7 +132,7 @@ export default function RegisterPage() {
               <AuthFeedback message={errors.root?.message} tone="error" />
             </div>
 
-            <form onSubmit={handleSubmit(submit)} className="register-form space-y-3.5">
+            <form onSubmit={handleSubmit(submit)} className="register-form">
               <div className="register-fields-grid">
                 <Input label="Full name" autoComplete="name" {...register('name')} error={errors.name?.message} placeholder="Enter your full name" />
                 <Input label="Email address" type="email" autoComplete="email" {...register('email')} error={errors.email?.message} placeholder="Enter your email address" />
