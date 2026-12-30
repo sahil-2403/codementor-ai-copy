@@ -18,12 +18,12 @@ export default function MessageBubble({ message }) {
   const time = formatTime(message.createdAt);
 
   return (
-    <article className={cn('flex w-full gap-2', isUser && 'flex-row-reverse')}>
+    <article className={cn('flex min-w-0 w-full gap-2', isUser && 'flex-row-reverse')}>
       <span className={cn('mt-5 shrink-0', isUser ? 'text-muted-foreground' : 'text-primary-strong')} aria-hidden="true">
         {isUser ? <User size={16} /> : <Bot size={16} />}
       </span>
 
-      <div className={cn('min-w-0 max-w-[75%]', isUser && 'flex flex-col items-end')}>
+      <div className={cn('flex min-w-0 max-w-[min(88%,48rem)] flex-col sm:max-w-[75%]', isUser && 'items-end')}>
         <div className={cn('flex items-center gap-2 text-[11px] text-muted-foreground', isUser && 'flex-row-reverse')}>
           <span className="font-semibold text-foreground">{isUser ? 'You' : 'Mentor'}</span>
           {time ? <span>{time}</span> : null}
@@ -31,7 +31,7 @@ export default function MessageBubble({ message }) {
         </div>
 
         <div className={cn(
-          'mt-1.5 whitespace-pre-wrap break-words rounded-panel px-4 py-3 text-sm leading-7',
+          'mt-1.5 max-w-full whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-panel px-3 py-3 text-sm leading-7 sm:px-4',
           isUser ? 'bg-primary text-white' : 'border border-border bg-surface text-foreground'
         )}>
           {String(message.content || '').trim()}
