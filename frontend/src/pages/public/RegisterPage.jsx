@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Code2, UserPlus } from 'lucide-react';
+import { BookOpen, BarChart3, Code2, GraduationCap, Sparkles, UserPlus } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
 import Input from '../../components/common/Input.jsx';
 import AuthFeedback from '../../components/auth/AuthFeedback.jsx';
@@ -11,6 +11,12 @@ import PasswordInput from '../../components/form/PasswordInput.jsx';
 import PasswordStrengthMeter from '../../components/form/PasswordStrengthMeter.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { registerFormSchema } from '../../validations/auth.schema.js';
+
+const highlights = [
+  { icon: GraduationCap, label: 'Personalized learning paths' },
+  { icon: BarChart3, label: 'Track your progress' },
+  { icon: Sparkles, label: 'AI-powered guidance' },
+];
 
 export default function RegisterPage() {
   const { register: createAccount, googleRegister } = useAuth();
@@ -66,6 +72,7 @@ export default function RegisterPage() {
           </Link>
 
           <div className="relative z-10 mt-10 max-w-lg sm:mt-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Your developer journey starts here</p>
             <h1 className="mt-4 !text-3xl !font-semibold !leading-tight !tracking-tight text-white sm:!text-4xl">
               Build skills.
               <br />
@@ -73,14 +80,31 @@ export default function RegisterPage() {
               <br />
               <span className="text-sky-300">Become job-ready.</span>
             </h1>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-blue-100 sm:text-base">
+              Your AI-powered coding mentor for a brighter developer career.
+            </p>
           </div>
 
-          <div className="register-illustration" aria-hidden="true">
+          <ul className="relative z-10 mt-9 space-y-4 sm:mt-12">
+            {highlights.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 text-sm font-medium text-blue-50">
+                <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-sky-300 ring-1 ring-white/10">
+                  <Icon size={19} aria-hidden="true" />
+                </span>
+                {label}
+              </li>
+            ))}
+          </ul>
+
+          <div className="register-illustration relative z-10 mt-auto hidden min-h-48 items-end justify-center pt-12 sm:flex" aria-hidden="true">
             <div className="register-laptop">
               <div className="register-laptop-screen">
                 <Code2 size={76} strokeWidth={1.6} />
               </div>
               <div className="register-laptop-base" />
+            </div>
+            <div className="register-book">
+              <BookOpen size={26} />
             </div>
           </div>
         </aside>
