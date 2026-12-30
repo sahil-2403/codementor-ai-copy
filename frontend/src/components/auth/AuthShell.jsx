@@ -11,11 +11,15 @@ export default function AuthShell({
   return (
     <section className="auth-shell" aria-labelledby="auth-title">
       <Card className="auth-card">
-        <div className="flex items-center gap-3">
-          <div className="auth-icon shrink-0" aria-hidden="true">
-            {Icon && <Icon size={19} />}
-          </div>
-          <p className="ui-eyebrow">{eyebrow}</p>
+        <div className="flex min-h-10 items-center gap-3">
+          {Icon && (
+            <div className="auth-icon flex-none" aria-hidden="true">
+              <Icon size={19} />
+            </div>
+          )}
+          <p className="m-0 text-sm font-semibold leading-5 text-primary">
+            {eyebrow}
+          </p>
         </div>
         <h1
           id="auth-title"
