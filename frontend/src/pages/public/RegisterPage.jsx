@@ -105,16 +105,13 @@ export default function RegisterPage() {
           </div>
         </aside>
 
-        <section className="flex items-center justify-center px-5 py-8 sm:px-10 sm:py-10 lg:px-14">
-          <div className="register-form-content w-full max-w-xl">
-            <header className="mb-7 flex items-center gap-4">
-              <div className="grid h-14 w-14 flex-none place-items-center rounded-full bg-primary-soft text-primary-strong">
-                <UserPlus size={26} aria-hidden="true" />
+        <section className="flex items-center justify-center px-5 py-4 sm:px-8 sm:py-5 lg:px-10">
+          <div className="register-form-content w-full max-w-md">
+            <header className="mb-4 flex items-center gap-3">
+              <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-primary-soft text-primary-strong">
+                <UserPlus size={18} aria-hidden="true" />
               </div>
-              <div>
-                <h2 className="!text-2xl !font-semibold !leading-tight text-foreground">Create your account</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Start your learning journey with CodeMentor AI.</p>
-              </div>
+              <h2 className="!text-lg !font-semibold !leading-tight text-foreground">Create your account</h2>
             </header>
 
             <div className="mb-3 min-h-5" aria-live="polite">
