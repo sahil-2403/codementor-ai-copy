@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BrainCircuit, Check, Sparkles } from "lucide-react";
-import Badge from "../common/Badge.jsx";
 import Card from "../common/Card.jsx";
 
 const roadmapItems = [
@@ -18,19 +17,12 @@ export default function LandingHero() {
       aria-labelledby="landing-title"
     >
       <div>
-        <Badge className="gap-2 px-3 py-2">
-          <BrainCircuit size={16} aria-hidden="true" /> Structured code learning
-        </Badge>
         <h1
           id="landing-title"
           className="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
         >
           Learn to code with a roadmap built around your level.
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-          Choose a course, start at the right level, and learn through structured
-          lessons, quizzes, coding practice, mentor support, and progress tracking.
-        </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/register" className="ui-button ui-button--primary px-6">
             Start learning <ArrowRight size={18} aria-hidden="true" />
@@ -63,13 +55,9 @@ export default function LandingHero() {
         <div className="relative">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="ui-eyebrow">Your roadmap</p>
               <h2 className="mt-1 text-2xl font-bold text-foreground sm:text-3xl">
                 JavaScript
               </h2>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                Beginner · 32% complete
-              </p>
             </div>
             <span
               className="grid h-11 w-11 shrink-0 place-items-center rounded-surface bg-primary text-white"
