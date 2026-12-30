@@ -370,3 +370,156 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
 .font-extrabold {
   font-weight: 600 !important;
 }
+
+
+/* Registration page split-screen layout. Scoped so other auth pages stay unchanged. */
+.register-page {
+  background:
+    radial-gradient(circle at 12% 12%, rgb(99 91 255 / 0.10), transparent 28rem),
+    radial-gradient(circle at 90% 88%, rgb(56 189 248 / 0.10), transparent 26rem),
+    rgb(var(--color-page));
+}
+
+.register-layout {
+  min-height: min(820px, calc(100vh - 4rem));
+}
+
+.register-promo {
+  background: linear-gradient(145deg, #1e3a8a 0%, #101f55 48%, #071638 100%);
+  isolation: isolate;
+}
+
+.register-orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.register-orb-one {
+  width: 19rem;
+  height: 19rem;
+  right: -9rem;
+  top: -9rem;
+  background: rgb(59 130 246 / 0.24);
+}
+
+.register-orb-two {
+  width: 23rem;
+  height: 23rem;
+  right: -9rem;
+  bottom: -13rem;
+  background: rgb(37 99 235 / 0.22);
+  box-shadow: 0 0 5rem rgb(59 130 246 / 0.18);
+}
+
+.register-illustration {
+  perspective: 900px;
+}
+
+.register-laptop {
+  position: relative;
+  width: min(18rem, 78%);
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 1.5rem 1.5rem rgb(0 0 0 / 0.28));
+}
+
+.register-laptop-screen {
+  display: grid;
+  aspect-ratio: 1.35;
+  place-items: center;
+  border: 7px solid #172554;
+  border-bottom-width: 12px;
+  border-radius: 1rem 1rem 0.5rem 0.5rem;
+  background: linear-gradient(145deg, #0b1b43, #173b86);
+  color: #60a5fa;
+  box-shadow: inset 0 0 2rem rgb(59 130 246 / 0.2);
+}
+
+.register-laptop-base {
+  height: 0.75rem;
+  margin: 0 -1.2rem;
+  border-radius: 0 0 1rem 1rem;
+  background: linear-gradient(90deg, #647fce, #dbeafe 48%, #647fce);
+}
+
+.register-book {
+  position: absolute;
+  bottom: 1.3rem;
+  left: 4%;
+  display: grid;
+  width: 3.5rem;
+  height: 2.7rem;
+  place-items: center;
+  border: 1px solid rgb(191 219 254 / 0.35);
+  border-radius: 0.4rem;
+  background: linear-gradient(145deg, #60a5fa, #1d4ed8);
+  color: #eff6ff;
+  box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.2);
+}
+
+@media (max-width: 1023px) {
+  .register-layout {
+    min-height: auto;
+    max-width: 42rem;
+  }
+
+  .register-promo {
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
+
+  .register-promo > div:nth-of-type(3) {
+    margin-top: 1.5rem;
+  }
+
+  .register-promo ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .register-promo ul li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .register-page {
+    padding: 0;
+  }
+
+  .register-layout {
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .register-promo {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .register-promo > div:nth-of-type(3) {
+    margin-top: 1.25rem;
+  }
+
+  .register-promo h1 {
+    font-size: 1.75rem !important;
+  }
+
+  .register-promo ul {
+    gap: 0.5rem;
+  }
+
+  .register-promo ul li {
+    font-size: 0.6875rem;
+  }
+
+  .register-promo ul li span {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
