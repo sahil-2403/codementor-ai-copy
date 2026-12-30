@@ -32,7 +32,7 @@ export default function AuthShell({
             {description}
           </p>
         )}
-        <div className="mt-4 flex flex-col">{children}</div>
+        <div className="mt-2 flex flex-col">{children}</div>
         {footer && (
           <div className="mt-4 border-t border-border pt-4 text-sm text-muted-foreground">
             {footer}
