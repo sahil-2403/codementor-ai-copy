@@ -17,13 +17,13 @@ export default function AuthShell({
               <Icon size={19} />
             </div>
           )}
-          <p className="m-0 text-sm font-semibold leading-5 text-primary">
+          <p className="m-0 text-sm leading-5 text-primary">
             {eyebrow}
           </p>
         </div>
         <h1
           id="auth-title"
-          className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl"
+          className="mt-3 tracking-tight text-foreground text-[1.5rem]"
         >
           {title}
         </h1>
