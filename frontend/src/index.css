@@ -1169,3 +1169,197 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
     backdrop-filter: blur(16px);
   }
 }
+
+
+/* Keep both authentication forms inside the viewport without horizontal overflow. */
+.register-page,
+.register-layout,
+.register-layout > aside,
+.register-layout > section,
+.register-form-content,
+.register-form,
+.register-fields-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.register-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.register-layout {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.register-layout > section {
+  overflow: visible;
+}
+
+.register-form-content {
+  width: 100%;
+}
+
+.register-fields-grid > *,
+.register-form-content input,
+.register-form-content button {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .register-layout {
+    width: min(calc(100% - 2rem), 42rem);
+  }
+
+  .register-layout > section {
+    padding: 1.5rem;
+  }
+
+  .register-form-content {
+    padding: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.88);
+    box-shadow: 0 1.25rem 2.5rem rgb(148 163 184 / 0.18);
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* HireFlow-style single form card on narrow screens; the same form reflows. */
+@media (max-width: 639px) {
+  .register-page,
+  .login-page {
+    width: 100%;
+    min-height: calc(100svh - 3.5rem);
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    overflow-x: clip;
+  }
+
+  .register-layout,
+  .login-layout {
+    display: grid;
+    width: 100%;
+    max-width: 28rem;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .register-promo,
+  .login-promo-panel {
+    display: none !important;
+  }
+
+  .register-layout > section,
+  .login-layout > section {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    justify-content: center;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .register-form-content,
+  .login-form-content {
+    width: 100%;
+    max-width: 26rem;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: 0 1.25rem 2.5rem rgb(148 163 184 / 0.2);
+    backdrop-filter: blur(16px);
+  }
+
+  .register-form-content header,
+  .login-form-content header {
+    margin-bottom: 0.75rem;
+  }
+
+  .register-form,
+  .login-form-content form {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .register-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .register-form-content > div[aria-hidden="true"],
+  .login-form-content > div[aria-hidden="true"] {
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .register-form-content > p,
+  .login-form-content > p {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Tighten vertical spacing on short desktop screens instead of clipping fields. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .register-page,
+  .login-page {
+    height: auto;
+    min-height: calc(100svh - 3.5rem);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .register-layout,
+  .login-layout {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .register-layout > section,
+  .login-layout > section {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .register-form-content,
+  .login-form-content {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .register-form,
+  .login-form-content form {
+    gap: 0.4rem;
+  }
+
+  .register-fields-grid {
+    gap: 0.35rem;
+  }
+
+  .register-layout > section > div > div[aria-hidden="true"],
+  .login-layout > section > div > div[aria-hidden="true"] {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .register-layout > section > div > p:last-child,
+  .login-layout > section > div > p:last-child {
+    margin-top: 0.4rem;
+  }
+}
