@@ -32,7 +32,7 @@ export default function ResetPasswordPage() {
     icon={ShieldCheck}
     eyebrow="Password reset"
     title="Choose a new password"
-    description="Choose a strong password you have not used before. You will need to log in again on your devices."
+    description="Choose a new password for your account."
     footer={<Link className="auth-link" to="/login">Back to login</Link>}
   >
     <AuthFeedback
