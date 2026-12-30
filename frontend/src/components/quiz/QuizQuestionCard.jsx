@@ -5,7 +5,7 @@ export default function QuizQuestionCard({ question, value, onChange, index }) {
   const textAnswer = question.type === 'code_output' || question.type === 'short_answer';
 
   return (
-    <fieldset className="rounded-panel border border-border bg-surface p-5 shadow-sm sm:p-6">
+    <fieldset className="min-w-0 rounded-panel border border-border bg-surface p-4 shadow-sm sm:p-6">
       <legend className="w-full px-0">
         <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-strong">
           Question {index + 1}
@@ -16,7 +16,7 @@ export default function QuizQuestionCard({ question, value, onChange, index }) {
       </legend>
 
       {question.codeSnippet ? (
-        <pre className="mt-4 overflow-x-auto rounded-surface border border-border bg-surface-secondary/65 p-4 font-mono text-sm leading-6 text-foreground">
+        <pre className="mt-4 max-w-full overflow-x-auto rounded-surface border border-border bg-surface-secondary/65 p-4 font-mono text-sm leading-6 text-foreground">
           <code>{question.codeSnippet}</code>
         </pre>
       ) : null}
@@ -57,7 +57,7 @@ export default function QuizQuestionCard({ question, value, onChange, index }) {
                   onChange={() => onChange(option)}
                   className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
                 />
-                <span className="text-sm font-medium leading-6 text-foreground">
+                <span className="min-w-0 break-words text-sm font-medium leading-6 text-foreground">
                   {option}
                 </span>
               </label>
