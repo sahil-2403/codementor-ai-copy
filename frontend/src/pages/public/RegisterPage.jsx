@@ -67,7 +67,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="register-page min-h-screen px-4 py-5 sm:px-6 sm:py-8">
+    <main className="register-page">
       <div className="register-layout mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface shadow-panel lg:grid-cols-[0.9fr_1.1fr]">
         <aside className="register-promo relative flex flex-col overflow-hidden px-7 py-8 text-white sm:px-10 sm:py-10">
           <div className="register-orb register-orb-one" aria-hidden="true" />
@@ -79,7 +79,6 @@ export default function RegisterPage() {
           </Link>
 
           <div className="relative z-10 mt-10 max-w-lg sm:mt-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Your developer journey starts here</p>
             <h1 className="mt-4 !text-3xl !font-semibold !leading-tight !tracking-tight text-white sm:!text-4xl">
               Build skills.
               <br />
@@ -87,31 +86,14 @@ export default function RegisterPage() {
               <br />
               <span className="text-sky-300">Become job-ready.</span>
             </h1>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-blue-100 sm:text-base">
-              Your AI-powered coding mentor for a brighter developer career.
-            </p>
           </div>
 
-          <ul className="relative z-10 mt-9 space-y-4 sm:mt-12">
-            {highlights.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-3 text-sm font-medium text-blue-50">
-                <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-sky-300 ring-1 ring-white/10">
-                  <Icon size={19} aria-hidden="true" />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-
-          <div className="register-illustration relative z-10 mt-auto hidden min-h-48 items-end justify-center pt-12 sm:flex" aria-hidden="true">
+          <div className="register-illustration" aria-hidden="true">
             <div className="register-laptop">
               <div className="register-laptop-screen">
                 <Code2 size={76} strokeWidth={1.6} />
               </div>
               <div className="register-laptop-base" />
-            </div>
-            <div className="register-book">
-              <BookOpen size={26} />
             </div>
           </div>
         </aside>
