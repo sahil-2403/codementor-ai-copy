@@ -99,7 +99,7 @@ export default function PracticeAttemptHistory({
                           </h3>
                           <pre className="mt-3 max-w-full overflow-auto whitespace-pre-wrap break-words font-mono text-xs leading-6">{submission.submittedCode || 'No code submitted.'}</pre>
                         </div>
-                        <div className="min-w-0 border-l-2 border-border pl-4">
+                        <div className="min-w-0 border-t border-border pt-4 lg:border-l-2 lg:border-t-0 lg:pl-4 lg:pt-0">
                           <h3 className="flex items-center gap-2 text-sm font-bold text-foreground">
                             <FileText size={16} aria-hidden="true" /> Submitted explanation
                           </h3>
