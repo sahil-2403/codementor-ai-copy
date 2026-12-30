@@ -69,7 +69,7 @@ export default function RegisterPage() {
   return (
     <main className="register-page min-h-screen px-4 py-5 sm:px-6 sm:py-8">
       <div className="register-layout mx-auto grid w-full max-w-6xl overflow-hidden rounded-2xl border border-border bg-surface shadow-panel lg:grid-cols-[0.9fr_1.1fr]">
-        <aside className="register-promo relative flex flex-col overflow-hidden px-7 py-8 text-white sm:px-10 sm:py-10 lg:min-h-[720px]">
+        <aside className="register-promo relative flex flex-col overflow-hidden px-7 py-8 text-white sm:px-10 sm:py-10">
           <div className="register-orb register-orb-one" aria-hidden="true" />
           <div className="register-orb register-orb-two" aria-hidden="true" />
 
