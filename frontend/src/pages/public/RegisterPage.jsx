@@ -4,11 +4,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   BookOpen,
-  ChartNoAxesColumnIncreasing,
+  BarChart3,
   Code2,
   GraduationCap,
   Sparkles,
-  UserRoundPlus,
+  UserPlus,
 } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
 import Input from '../../components/common/Input.jsx';
@@ -21,7 +21,7 @@ import { registerFormSchema } from '../../validations/auth.schema.js';
 
 const highlights = [
   { icon: GraduationCap, label: 'Personalized learning paths' },
-  { icon: ChartNoAxesColumnIncreasing, label: 'Track your progress' },
+  { icon: BarChart3, label: 'Track your progress' },
   { icon: Sparkles, label: 'AI-powered guidance' },
 ];
 
@@ -120,7 +120,7 @@ export default function RegisterPage() {
           <div className="w-full max-w-lg">
             <header className="mb-7 flex items-center gap-4">
               <div className="grid h-14 w-14 flex-none place-items-center rounded-full bg-primary-soft text-primary-strong">
-                <UserRoundPlus size={26} aria-hidden="true" />
+                <UserPlus size={26} aria-hidden="true" />
               </div>
               <div>
                 <h2 className="!text-2xl !font-semibold !leading-tight text-foreground">Create your account</h2>
