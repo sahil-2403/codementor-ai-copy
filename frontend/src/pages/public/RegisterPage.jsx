@@ -2,14 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  BookOpen,
-  BarChart3,
-  Code2,
-  GraduationCap,
-  Sparkles,
-  UserPlus,
-} from 'lucide-react';
+import { Code2, UserPlus } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
 import Input from '../../components/common/Input.jsx';
 import AuthFeedback from '../../components/auth/AuthFeedback.jsx';
@@ -18,12 +11,6 @@ import PasswordInput from '../../components/form/PasswordInput.jsx';
 import PasswordStrengthMeter from '../../components/form/PasswordStrengthMeter.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { registerFormSchema } from '../../validations/auth.schema.js';
-
-const highlights = [
-  { icon: GraduationCap, label: 'Personalized learning paths' },
-  { icon: BarChart3, label: 'Track your progress' },
-  { icon: Sparkles, label: 'AI-powered guidance' },
-];
 
 export default function RegisterPage() {
   const { register: createAccount, googleRegister } = useAuth();
