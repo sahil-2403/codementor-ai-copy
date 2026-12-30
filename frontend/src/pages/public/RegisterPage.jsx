@@ -72,7 +72,6 @@ export default function RegisterPage() {
           </Link>
 
           <div className="relative z-10 mt-10 max-w-lg sm:mt-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Your developer journey starts here</p>
             <h1 className="mt-4 !text-3xl !font-semibold !leading-tight !tracking-tight text-white sm:!text-4xl">
               Build skills.
               <br />
@@ -85,7 +84,7 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          <ul className="relative z-10 mt-9 space-y-4 sm:mt-12">
+          <ul className="relative z-10 mt-15 space-y-4 sm:mt-15">
             {highlights.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3 text-sm font-medium text-blue-50">
                 <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-white/10 text-sky-300 ring-1 ring-white/10">
@@ -96,15 +95,12 @@ export default function RegisterPage() {
             ))}
           </ul>
 
-          <div className="register-illustration relative z-10 mt-auto hidden min-h-48 items-end justify-center pt-12 sm:flex" aria-hidden="true">
+          <div className="opacity-50 register-illustration relative z-10 mt-auto hidden min-h-48 items-end justify-center pt-12 sm:flex" aria-hidden="true">
             <div className="register-laptop">
               <div className="register-laptop-screen">
                 <Code2 size={76} strokeWidth={1.6} />
               </div>
               <div className="register-laptop-base" />
-            </div>
-            <div className="register-book">
-              <BookOpen size={26} />
             </div>
           </div>
         </aside>
