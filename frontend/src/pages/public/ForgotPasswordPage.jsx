@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
     icon={KeyRound}
     eyebrow="Account recovery"
     title="Reset your password"
-    description="Enter your account email. For privacy, the response is the same whether or not an account exists."
+    description="Request a password reset link."
     footer={<Link className="auth-link" to="/login">Back to login</Link>}
   >
     <form onSubmit={handleSubmit(submit)} className="space-y-4">
