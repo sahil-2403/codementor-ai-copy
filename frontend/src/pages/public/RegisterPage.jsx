@@ -105,7 +105,7 @@ export default function RegisterPage() {
           </div>
         </aside>
 
-        <section className="flex items-center justify-center px-5 py-4 sm:px-8 sm:py-5 lg:px-10">
+        <section className="flex items-center justify-center px-5 py-2 sm:px-8 sm:py-2 lg:px-10">
           <div className="register-form-content w-full max-w-md">
             <header className="mb-4 flex items-center gap-3">
               <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-primary-soft text-primary-strong">
@@ -130,7 +130,7 @@ export default function RegisterPage() {
               </Button>
             </form>
 
-            <div className="my-5 flex items-center gap-3" aria-hidden="true">
+            <div className="!my-5 flex items-center gap-3" aria-hidden="true">
               <span className="h-px flex-1 bg-border" />
               <span className="text-xs font-medium text-muted-foreground">or sign up with</span>
               <span className="h-px flex-1 bg-border" />
@@ -143,7 +143,7 @@ export default function RegisterPage() {
             />
             {googleLoading && <p className="mt-2 text-center text-xs font-medium text-muted-foreground">Creating your account with Google...</p>}
 
-            <p className="mt-7 text-center text-sm text-muted-foreground">
+            <p className="!mt-7 text-center text-sm text-muted-foreground">
               Already have an account?{' '}
               <Link className="auth-link" to="/login">Log in</Link>
             </p>
