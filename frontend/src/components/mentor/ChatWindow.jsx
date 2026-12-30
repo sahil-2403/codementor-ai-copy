@@ -37,7 +37,7 @@ export default function ChatWindow({
   endRef
 }) {
   return (
-    <section className="flex-1 px-4 py-6 sm:px-6 lg:px-8" aria-live="polite">
+    <section className="min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8" aria-live="polite">
       {messages.length ? (
         <div className="space-y-7">
           {messages.map((message, index) => (
