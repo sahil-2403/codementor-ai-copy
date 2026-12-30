@@ -8,7 +8,7 @@ export default function AuthFeedback({ message, tone = 'info' }) {
 
   return (
     <div
-      className={`flex min-h-5 items-center text-xs font-medium leading-5 ${colorClass}`}
+      className={`my-2 flex min-h-5 items-center text-xs font-medium leading-5 ${colorClass}`}
       role={tone === 'error' ? 'alert' : 'status'}
       aria-live="polite"
     >
