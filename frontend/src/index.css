@@ -668,3 +668,171 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
     gap: 0.875rem;
   }
 }
+
+
+/* Desktop registration card has a fixed viewport budget below the 4rem navbar. */
+@media (min-width: 1024px) {
+  .register-page {
+    height: calc(100svh - 4rem);
+    min-height: 0;
+    padding: 0.5rem 1.5rem;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .register-layout {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .register-layout > aside,
+  .register-layout > section {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .register-promo {
+    padding: 1.25rem 2rem;
+  }
+
+  .register-promo > div:nth-of-type(3) {
+    margin-top: 1.25rem;
+  }
+
+  .register-promo h1 {
+    margin-top: 0.65rem;
+    font-size: 1.8rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .register-promo > div:nth-of-type(3) > p:last-child {
+    margin-top: 0.65rem;
+    font-size: 0.8125rem;
+    line-height: 1.35rem;
+  }
+
+  .register-promo ul {
+    margin-top: 1.1rem;
+    gap: 0.65rem;
+  }
+
+  .register-promo ul li span {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .register-illustration {
+    min-height: 0;
+    flex: 1;
+    padding-top: 0.5rem;
+  }
+
+  .register-laptop {
+    width: min(11rem, 62%);
+  }
+
+  .register-laptop-screen > svg {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .register-book {
+    width: 2.75rem;
+    height: 2.25rem;
+    bottom: 0.4rem;
+  }
+
+  .register-layout > section {
+    padding: 1rem 2rem;
+  }
+
+  .register-form-content {
+    max-width: 34rem;
+  }
+
+  .register-layout > section > div > header {
+    margin-bottom: 0.65rem;
+    gap: 0.75rem;
+  }
+
+  .register-layout > section > div > header > div:first-child {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .register-layout > section > div > header svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .register-layout > section > div > header h2 {
+    font-size: 1.3rem !important;
+  }
+
+  .register-layout > section > div > header p {
+    font-size: 0.75rem;
+  }
+
+  .register-layout > section > div > div[aria-live="polite"] {
+    min-height: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .register-form {
+    gap: 0.55rem;
+  }
+
+  .register-fields-grid {
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+  }
+
+  .register-fields-grid label {
+    gap: 0.2rem;
+  }
+
+  .register-fields-grid .ui-field-label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .register-form .ui-field-control,
+  .register-form .ui-input-shell input {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+    font-size: 0.8125rem;
+  }
+
+  .register-form .ui-input-action {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .register-form .ui-input-action svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .register-form > button {
+    min-height: 2.5rem;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .register-form > div[aria-live="polite"] {
+    gap: 0.25rem;
+  }
+
+  .register-layout > section > div > div[aria-hidden="true"] {
+    margin-top: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .register-layout > section > div > p:last-child {
+    margin-top: 0.55rem;
+    font-size: 0.8125rem;
+  }
+}
