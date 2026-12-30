@@ -156,9 +156,6 @@ function RecommendedActions({ items = [] }) {
                     <StatusPill status={item.priority || 'medium'} />
                   </div>
                   {item.description && <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.description}</p>}
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary-strong">
-                    {item.actionLabel || 'Open'} <ArrowRight size={13} aria-hidden="true" />
-                  </span>
                 </div>
               </Link>
             );
