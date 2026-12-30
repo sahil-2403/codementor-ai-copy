@@ -4,9 +4,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { UserPlus } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
-import ErrorMessage from '../../components/common/ErrorMessage.jsx';
 import Input from '../../components/common/Input.jsx';
 import AuthShell from '../../components/auth/AuthShell.jsx';
+import AuthFeedback from '../../components/auth/AuthFeedback.jsx';
 import GoogleAuthButton from '../../components/auth/GoogleAuthButton.jsx';
 import PasswordInput from '../../components/form/PasswordInput.jsx';
 import PasswordStrengthMeter from '../../components/form/PasswordStrengthMeter.jsx';
@@ -24,6 +24,7 @@ export default function RegisterPage() {
   const password = watch('password') || '';
 
   const submit = async (values) => {
+    clearErrors('root');
     try {
       const result = await createAccount(values);
       navigate('/verify-email', {
@@ -60,7 +61,7 @@ export default function RegisterPage() {
     description="Create an account and start building your learning roadmap."
     footer={<span>Already have an account? <Link className="auth-link" to="/login">Log in</Link></span>}
   >
-    <ErrorMessage message={errors.root?.message} />
+    <AuthFeedback message={errors.root?.message} tone="error" />
 
     <GoogleAuthButton
       text="signup_with"
