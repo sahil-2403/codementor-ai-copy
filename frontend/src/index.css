@@ -836,3 +836,97 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
     font-size: 0.8125rem;
   }
 }
+
+
+/* Narrower desktop card and a dedicated illustration area below the promo copy. */
+@media (min-width: 1024px) {
+  .register-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .register-layout {
+    max-width: 64rem;
+    margin-left: auto;
+    margin-right: auto;
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+
+  .register-promo {
+    padding: 1.1rem 1.5rem;
+  }
+
+  .register-promo > div:nth-of-type(3) {
+    margin-top: 0.9rem;
+  }
+
+  .register-promo h1 {
+    font-size: 1.65rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .register-promo > div:nth-of-type(3) > p:last-child {
+    max-width: 17rem;
+    font-size: 0.78rem;
+    line-height: 1.25rem;
+  }
+
+  .register-promo ul {
+    margin-top: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .register-promo ul li {
+    gap: 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .register-illustration {
+    flex: 0 0 7.5rem;
+    min-height: 7.5rem;
+    margin-top: 0.5rem;
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .register-laptop {
+    width: min(9rem, 58%);
+    transform: rotate(-5deg);
+  }
+
+  .register-laptop-screen {
+    border-width: 5px;
+    border-bottom-width: 8px;
+    border-radius: 0.7rem 0.7rem 0.35rem 0.35rem;
+  }
+
+  .register-laptop-base {
+    height: 0.5rem;
+    margin: 0 -0.75rem;
+  }
+
+  .register-laptop-screen > svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .register-book {
+    width: 2.25rem;
+    height: 1.8rem;
+    bottom: 0.2rem;
+  }
+
+  .register-book svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .register-layout > section {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  .register-form-content {
+    max-width: 31rem;
+  }
+}
