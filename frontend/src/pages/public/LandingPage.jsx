@@ -95,19 +95,12 @@ export default function LandingPage() {
       >
         <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="text-sm font-semibold text-indigo-200">
-              Start with a clear learning plan
-            </p>
             <h2
               id="cta-title"
               className="mt-2 text-3xl font-bold text-white sm:text-4xl"
             >
               Ready to build your first roadmap?
             </h2>
-            <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-              Choose what you want to learn, select your level, and start with
-              the next lesson that matters.
-            </p>
           </div>
           <Link
             to="/register"
