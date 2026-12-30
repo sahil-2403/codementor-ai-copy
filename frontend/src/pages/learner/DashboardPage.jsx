@@ -46,15 +46,15 @@ function OverviewStats({ stats }) {
   ];
 
   return (
-    <section className="grid overflow-hidden rounded-surface border border-border bg-surface sm:grid-cols-2 lg:grid-cols-4" aria-label="Learning overview">
+    <section className="grid grid-cols-2 overflow-hidden rounded-surface border border-border bg-surface lg:grid-cols-4" aria-label="Learning overview">
       {items.map(({ label, value, icon: Icon }, index) => (
         <div
           key={label}
-          className={`flex items-center justify-between gap-3 p-4 ${index ? 'border-t border-border sm:border-t-0 sm:border-l' : ''} ${index === 2 ? 'sm:border-l-0 lg:border-l' : ''}`}
+          className={`flex min-w-0 items-center justify-between gap-2 p-3 sm:gap-3 sm:p-4 ${index % 2 === 1 ? 'border-l border-border' : ''} ${index >= 2 ? 'border-t border-border lg:border-t-0' : ''} ${index >= 2 ? 'lg:border-l' : ''}`}
         >
           <div>
-            <p className="text-xs font-semibold text-muted-foreground">{label}</p>
-            <p className="mt-1 text-2xl font-extrabold tracking-tight text-foreground">{value}</p>
+            <p className="text-[11px] font-semibold text-muted-foreground sm:text-xs">{label}</p>
+            <p className="mt-1 text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">{value}</p>
           </div>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-surface-secondary text-muted-foreground" aria-hidden="true">
             <Icon size={17} />
