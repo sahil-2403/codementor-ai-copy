@@ -591,7 +591,13 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
 }
 
 
-/* Compact desktop registration form: fit the full form below the site navbar. */
+/* Compact registration form while keeping the mobile layout stacked. */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
 @media (min-width: 1024px) {
   .register-page {
     min-height: calc(100svh - 4rem);
@@ -627,8 +633,6 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
   }
 
   .register-form {
-    display: flex;
-    flex-direction: column;
     gap: 0.7rem;
   }
 
