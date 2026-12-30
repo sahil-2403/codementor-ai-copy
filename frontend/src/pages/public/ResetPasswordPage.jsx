@@ -3,8 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ShieldCheck } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
-import ErrorMessage from '../../components/common/ErrorMessage.jsx';
-import AuthNotice from '../../components/auth/AuthNotice.jsx';
+import AuthFeedback from '../../components/auth/AuthFeedback.jsx';
 import AuthShell from '../../components/auth/AuthShell.jsx';
 import PasswordInput from '../../components/form/PasswordInput.jsx';
 import PasswordStrengthMeter from '../../components/form/PasswordStrengthMeter.jsx';
@@ -36,11 +35,21 @@ export default function ResetPasswordPage() {
     description="Choose a strong password you have not used before. You will need to log in again on your devices."
     footer={<Link className="auth-link" to="/login">Back to login</Link>}
   >
-    {!token && <AuthNotice tone="warning" className="mb-4">
-      This reset link is missing or incomplete. <Link className="font-semibold underline" to="/forgot-password">Request a new reset link</Link>.
-    </AuthNotice>}
+    <AuthFeedback
+      message={
+        errors.root?.message ||
+        (!token
+          ? 'This reset link is missing or incomplete. Request a new reset link.'
+          : '')
+      }
+      tone={errors.root?.message ? 'error' : 'warning'}
+    />
+    {!token && (
+      <p className="mb-4 text-xs text-warning">
+        <Link className="font-semibold underline" to="/forgot-password">Request a new reset link</Link>.
+      </p>
+    )}
     <form onSubmit={handleSubmit(submit)} className="space-y-4">
-      <ErrorMessage message={errors.root?.message} />
       <PasswordInput label="New password" registration={register('password')} error={errors.password?.message} placeholder="New password" autoComplete="new-password" />
       <PasswordInput label="Confirm new password" registration={register('confirmPassword')} error={errors.confirmPassword?.message} placeholder="Repeat password" autoComplete="new-password" />
       <PasswordStrengthMeter value={watch('password') || ''} />
