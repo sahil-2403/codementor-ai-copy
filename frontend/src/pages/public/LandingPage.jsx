@@ -43,14 +43,9 @@ export default function LandingPage() {
 
       <section aria-labelledby="levels-title">
         <div className="max-w-3xl">
-          <p className="ui-eyebrow">Choose your starting point</p>
           <h2 id="levels-title" className="ui-page-title">
             A roadmap for every experience level
           </h2>
-          <p className="ui-page-description">
-            Start where your current knowledge makes sense and keep previous
-            learning available as you progress.
-          </p>
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {levels.map(({ title, badge, description }) => (
@@ -72,14 +67,9 @@ export default function LandingPage() {
         aria-labelledby="practice-loop-title"
       >
         <div className="max-w-3xl">
-          <p className="ui-eyebrow">Build useful learning habits</p>
           <h2 id="practice-loop-title" className="ui-page-title">
             Turn understanding into real practice
           </h2>
-          <p className="ui-page-description">
-            CodeMentor connects learning, checking, applying, explaining, and
-            reviewing so each course becomes more than a list of lessons.
-          </p>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {practiceLoop.map(([title, description], index) => (
