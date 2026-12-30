@@ -1020,3 +1020,42 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
     display: grid;
   }
 }
+
+
+/* Align the registration promo content vertically and tuck the laptop into the lower-right corner. */
+@media (min-width: 1024px) {
+  .register-promo {
+    justify-content: flex-start;
+  }
+
+  .register-promo > div:nth-of-type(3) {
+    margin-top: 2.25rem;
+  }
+
+  .register-promo ul {
+    position: relative;
+    z-index: 2;
+    width: 82%;
+    margin-top: auto;
+    margin-bottom: 0.75rem;
+  }
+
+  .register-illustration {
+    position: absolute;
+    z-index: 1;
+    right: 1rem;
+    bottom: 1rem;
+    width: 10rem;
+    height: 7.5rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    justify-content: flex-end;
+    align-items: flex-end;
+    opacity: 0.5;
+  }
+
+  .register-laptop {
+    width: 9rem;
+  }
+}
