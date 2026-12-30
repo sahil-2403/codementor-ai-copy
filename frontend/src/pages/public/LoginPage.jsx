@@ -74,7 +74,7 @@ export default function LoginPage() {
       icon={LogIn}
       eyebrow="Welcome back"
       title="Continue your learning path"
-      description="Log in to continue from your current course or onboarding step."
+      description="Log in to continue your course."
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>
