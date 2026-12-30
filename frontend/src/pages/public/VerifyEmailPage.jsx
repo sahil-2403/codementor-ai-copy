@@ -75,7 +75,7 @@ export default function VerifyEmailPage() {
     icon={MailCheck}
     eyebrow="Email verification"
     title="Verify your email"
-    description="Verification protects your learner progress and must be completed before login."
+    description="Verify your email to activate your account."
     footer={<div className="flex flex-wrap items-center justify-between gap-3">
       <Link to="/login" className="auth-link">Back to login</Link>
       <Link to="/register" className="auth-link">Create account</Link>
@@ -101,7 +101,6 @@ export default function VerifyEmailPage() {
     />
 
     {canResend && <form onSubmit={resend} className="mt-5 space-y-4">
-      <p className="text-sm leading-6 text-muted-foreground">Enter your email to request a new link. The response does not reveal whether the account exists.</p>
       <Input label="Email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" required />
       <Button type="submit" className="w-full" disabled={!email.trim()} isLoading={isResending} loadingLabel="Sending link...">Resend verification link</Button>
     </form>}
