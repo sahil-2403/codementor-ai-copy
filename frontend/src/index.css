@@ -981,23 +981,23 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
   }
 
   .register-illustration {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
+    position: relative;
+    z-index: 2;
     display: flex;
-    align-items: center;
+    flex: 0 0 7.5rem;
+    min-height: 7.5rem;
+    align-items: flex-end;
     justify-content: center;
-    min-height: 0;
-    margin: 0;
+    margin-top: auto;
     padding: 0;
     pointer-events: none;
   }
 
   .register-laptop {
-    width: min(15rem, 78%);
-    opacity: 0.16;
-    transform: translateY(1.5rem) rotate(-7deg);
-    filter: none;
+    width: min(9rem, 58%);
+    opacity: 1;
+    transform: rotate(-5deg);
+    filter: drop-shadow(0 1rem 1rem rgb(0 0 0 / 0.22));
   }
 
   .register-laptop-screen {
@@ -1017,6 +1017,6 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
   }
 
   .register-book {
-    display: none;
+    display: grid;
   }
 }
