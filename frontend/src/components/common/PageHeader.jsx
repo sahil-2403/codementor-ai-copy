@@ -1,10 +1,7 @@
 import { cn } from '../../utils/cn.js';
 
 export default function PageHeader({
-  eyebrow,
-  eyebrowIcon: EyebrowIcon = null,
   title,
-  description,
   actions = null,
   variant = 'default',
   className = '',
@@ -23,17 +20,9 @@ export default function PageHeader({
       {...props}
     >
       <div className="min-w-0">
-        <h1
-          className={cn(
-            'text-xl font-medium leading-7 tracking-tight text-foreground',
-          )}
-        >
+        <h1 className="text-xl font-medium leading-7 tracking-tight text-foreground">
           {title}
         </h1>
-          >
-            {description}
-          </p>
-        )}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-3">{actions}</div>}
     </header>
