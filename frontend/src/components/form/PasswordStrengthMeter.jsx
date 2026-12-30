@@ -1,9 +1,9 @@
 const checks = [
-  ['8+ characters', (value) => value.length >= 8],
-  ['Uppercase', (value) => /[A-Z]/.test(value)],
-  ['Lowercase', (value) => /[a-z]/.test(value)],
-  ['Number', (value) => /[0-9]/.test(value)],
-  ['Special character', (value) => /[^A-Za-z0-9]/.test(value)]
+  ['8+ characters', '8+ chars', (value) => value.length >= 8],
+  ['Uppercase', 'Upper', (value) => /[A-Z]/.test(value)],
+  ['Lowercase', 'Lower', (value) => /[a-z]/.test(value)],
+  ['Number', 'Number', (value) => /[0-9]/.test(value)],
+  ['Special character', 'Symbol', (value) => /[^A-Za-z0-9]/.test(value)]
 ];
 
 const strength = {
@@ -13,7 +13,7 @@ const strength = {
 };
 
 export default function PasswordStrengthMeter({ value = '', compact = false }) {
-  const score = checks.filter(([, test]) => test(value)).length;
+  const score = checks.filter(([, , test]) => test(value)).length;
   const level = score <= 2 ? 'weak' : score <= 4 ? 'medium' : 'strong';
   const current = strength[level];
   const percentage = (score / checks.length) * 100;
@@ -35,10 +35,10 @@ export default function PasswordStrengthMeter({ value = '', compact = false }) {
       <div className={`${current.barClass} h-full rounded-full transition-all`} style={{ width: `${percentage}%` }} />
     </div>
     <div className={compact ? 'flex flex-nowrap items-center gap-1' : 'flex flex-wrap gap-2'}>
-      {checks.map(([label, test]) => {
+      {checks.map(([label, compactLabel, test]) => {
         const passed = test(value);
-        return <span key={label} className={`rounded-full font-semibold ${compact ? 'shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[10px] leading-4' : 'px-2.5 py-1 text-xs'} ${passed ? 'bg-success-soft text-success' : 'bg-surface-secondary text-muted-foreground'}`}>
-          {label}
+        return <span key={label} className={`rounded-full text-center font-semibold ${compact ? 'min-w-0 flex-1 whitespace-nowrap px-1 py-0.5 text-[9px] leading-4 sm:px-1.5 sm:text-[10px]' : 'px-2.5 py-1 text-xs'} ${passed ? 'bg-success-soft text-success' : 'bg-surface-secondary text-muted-foreground'}`}>
+          {compact ? compactLabel : label}
         </span>;
       })}
     </div>
