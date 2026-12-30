@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BrainCircuit, Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import Card from "../common/Card.jsx";
 
 const roadmapItems = [
