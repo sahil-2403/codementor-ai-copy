@@ -10,11 +10,7 @@ const strongPassword = z.string()
 export const registerFormSchema = z.object({
   name: z.string().trim().min(2, 'Name is required').max(80),
   email: z.string().trim().email('Enter a valid email'),
-  password: strongPassword,
-  confirmPassword: z.string().min(1, 'Confirm your password')
-}).refine((data) => data.password === data.confirmPassword, {
-  path: ['confirmPassword'],
-  message: 'Passwords do not match'
+  password: strongPassword
 });
 
 export const loginFormSchema = z.object({
