@@ -600,7 +600,7 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
 
 @media (min-width: 1024px) {
   .register-page {
-    min-height: calc(100svh - 4rem);
+    min-height: calc(100svh - 3.5rem);
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
   }
@@ -670,7 +670,7 @@ section[aria-label="Mentor conversation"] + .sticky textarea[rows="1"] {
 }
 
 
-/* Desktop registration card has a fixed viewport budget below the 4rem navbar. */
+/* Desktop registration card has a fixed viewport budget below the 3.5rem navbar. */
 @media (min-width: 1024px) {
   .register-page {
     height: calc(100svh - 4rem);
