@@ -128,7 +128,7 @@ export default function LoginPage() {
         </aside>
 
         <section className="flex items-center justify-center px-5 py-2 sm:px-8 sm:py-2 lg:px-10">
-          <div className="register-form-content w-full max-w-md">
+          <div className="register-form-content login-form-content w-full max-w-md">
             <header className="mb-4 flex items-center gap-3">
               <div className="grid h-10 w-10 flex-none place-items-center rounded-full bg-primary-soft text-primary-strong">
                 <LogIn size={18} aria-hidden="true" />
