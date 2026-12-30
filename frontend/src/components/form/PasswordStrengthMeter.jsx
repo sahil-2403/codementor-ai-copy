@@ -34,10 +34,10 @@ export default function PasswordStrengthMeter({ value = '', compact = false }) {
     >
       <div className={`${current.barClass} h-full rounded-full transition-all`} style={{ width: `${percentage}%` }} />
     </div>
-    <div className={compact ? 'flex flex-wrap gap-1.5' : 'flex flex-wrap gap-2'}>
+    <div className={compact ? 'flex flex-nowrap items-center gap-1' : 'flex flex-wrap gap-2'}>
       {checks.map(([label, test]) => {
         const passed = test(value);
-        return <span key={label} className={`rounded-full font-semibold ${compact ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs'} ${passed ? 'bg-success-soft text-success' : 'bg-surface-secondary text-muted-foreground'}`}>
+        return <span key={label} className={`rounded-full font-semibold ${compact ? 'shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[10px] leading-4' : 'px-2.5 py-1 text-xs'} ${passed ? 'bg-success-soft text-success' : 'bg-surface-secondary text-muted-foreground'}`}>
           {label}
         </span>;
       })}
