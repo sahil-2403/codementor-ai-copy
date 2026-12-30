@@ -284,8 +284,8 @@ export default function MentorPage() {
   const statusLabel = dailyLimitReached ? 'Limit reached' : providerNotice ? 'Retry available' : aiAvailable ? 'Online' : 'Saved answers';
 
   return (
-    <section className="-mx-4 -my-8 flex min-h-[calc(100vh-4rem)] flex-col bg-page sm:-mx-6 lg:-mx-8">
-      <header className="sticky top-16 z-30 border-b border-border bg-page/95 backdrop-blur-xl">
+    <section className="-mx-4 -my-5 flex min-h-[calc(100dvh-3.5rem)] min-w-0 flex-col bg-page sm:-mx-6 sm:-my-6 lg:-mx-8 lg:-my-7">
+      <header className="sticky top-14 z-30 border-b border-border bg-page/95 backdrop-blur-xl">
         <div className="flex items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
           <p className="truncate text-xs text-muted-foreground">
             {lessonId ? 'Current lesson mentor' : 'Active roadmap mentor'}
@@ -329,7 +329,7 @@ export default function MentorPage() {
         endRef={endRef}
       />
 
-      <div className="sticky bottom-0 z-30 bg-page/95 px-4 py-2 backdrop-blur-xl sm:px-6 lg:px-8">
+      <div className="sticky bottom-0 z-30 bg-page/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl sm:px-6 lg:px-8">
         {aiAvailable ? (
           <MentorPrompts
             items={orderedSuggestions}
