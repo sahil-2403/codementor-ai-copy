@@ -23,34 +23,13 @@ export default function PageHeader({
       {...props}
     >
       <div className="min-w-0">
-        {eyebrow && (
-          <p
-            className={cn(
-              compact
-                ? 'inline-flex flex-wrap items-center gap-1.5 text-xs font-semibold text-primary-strong'
-                : 'ui-eyebrow',
-            )}
-          >
-            {EyebrowIcon && <EyebrowIcon size={14} className="shrink-0" aria-hidden="true" />}
-            <span>{eyebrow}</span>
-          </p>
-        )}
         <h1
           className={cn(
-            compact
-              ? 'mt-2 text-xl font-extrabold tracking-tight text-foreground sm:text-2xl'
-              : 'ui-page-title',
+            'text-xl font-medium leading-7 tracking-tight text-foreground',
           )}
         >
           {title}
         </h1>
-        {description && (
-          <p
-            className={cn(
-              compact
-                ? 'mt-1 max-w-3xl text-sm leading-5 text-muted-foreground sm:leading-6'
-                : 'ui-page-description',
-            )}
           >
             {description}
           </p>
