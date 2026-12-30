@@ -24,7 +24,7 @@ export default function RegisterPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const { register, handleSubmit, watch, clearErrors, formState: { errors, isSubmitting }, setError } = useForm({
     resolver: zodResolver(registerFormSchema),
-    defaultValues: { name: '', email: '', password: '', confirmPassword: '' }
+    defaultValues: { name: '', email: '', password: '' }
   });
   const password = watch('password') || '';
 
@@ -118,12 +118,11 @@ export default function RegisterPage() {
               <AuthFeedback message={errors.root?.message} tone="error" />
             </div>
 
-            <form onSubmit={handleSubmit(submit)} className="register-form">
+            <form onSubmit={handleSubmit(submit)} className="register-form my-2 w-full">
               <div className="register-fields-grid">
                 <Input label="Full name" autoComplete="name" {...register('name')} error={errors.name?.message} placeholder="Enter your full name" />
                 <Input label="Email address" type="email" autoComplete="email" {...register('email')} error={errors.email?.message} placeholder="Enter your email address" />
                 <PasswordInput compact label="Password" registration={register('password')} error={errors.password?.message} placeholder="Create a strong password" autoComplete="new-password" />
-                <PasswordInput compact label="Confirm password" registration={register('confirmPassword')} error={errors.confirmPassword?.message} placeholder="Enter your password again" autoComplete="new-password" />
               </div>
               <PasswordStrengthMeter value={password} compact />
               <Button type="submit" className="w-full !py-3" isLoading={isSubmitting} loadingLabel="Creating account..." disabled={googleLoading}>
