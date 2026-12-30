@@ -117,7 +117,7 @@ export default function RegisterPage() {
         </aside>
 
         <section className="flex items-center justify-center px-5 py-8 sm:px-10 sm:py-10 lg:px-14">
-          <div className="w-full max-w-lg">
+          <div className="register-form-content w-full max-w-xl">
             <header className="mb-7 flex items-center gap-4">
               <div className="grid h-14 w-14 flex-none place-items-center rounded-full bg-primary-soft text-primary-strong">
                 <UserPlus size={26} aria-hidden="true" />
@@ -132,11 +132,13 @@ export default function RegisterPage() {
               <AuthFeedback message={errors.root?.message} tone="error" />
             </div>
 
-            <form onSubmit={handleSubmit(submit)} className="space-y-3.5">
-              <Input label="Full name" autoComplete="name" {...register('name')} error={errors.name?.message} placeholder="Enter your full name" />
-              <Input label="Email address" type="email" autoComplete="email" {...register('email')} error={errors.email?.message} placeholder="Enter your email address" />
-              <PasswordInput compact label="Password" registration={register('password')} error={errors.password?.message} placeholder="Create a strong password" autoComplete="new-password" />
-              <PasswordInput compact label="Confirm password" registration={register('confirmPassword')} error={errors.confirmPassword?.message} placeholder="Enter your password again" autoComplete="new-password" />
+            <form onSubmit={handleSubmit(submit)} className="register-form space-y-3.5">
+              <div className="register-fields-grid">
+                <Input label="Full name" autoComplete="name" {...register('name')} error={errors.name?.message} placeholder="Enter your full name" />
+                <Input label="Email address" type="email" autoComplete="email" {...register('email')} error={errors.email?.message} placeholder="Enter your email address" />
+                <PasswordInput compact label="Password" registration={register('password')} error={errors.password?.message} placeholder="Create a strong password" autoComplete="new-password" />
+                <PasswordInput compact label="Confirm password" registration={register('confirmPassword')} error={errors.confirmPassword?.message} placeholder="Enter your password again" autoComplete="new-password" />
+              </div>
               <PasswordStrengthMeter value={password} compact />
               <Button type="submit" className="w-full !py-3" isLoading={isSubmitting} loadingLabel="Creating account..." disabled={googleLoading}>
                 Create account
