@@ -145,7 +145,7 @@ export default function QuizPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5 pb-6">
+    <div className="mx-auto min-w-0 w-full max-w-4xl space-y-5 pb-6">
       <Card className="overflow-hidden border-primary/10 bg-gradient-to-br from-surface via-surface to-primary-soft/35 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
@@ -210,7 +210,7 @@ export default function QuizPage() {
         />
       ))}
 
-      <Card className="sticky bottom-4 z-10 border-primary/10 bg-surface/95 shadow-sm backdrop-blur">
+      <Card className="sticky bottom-2 z-10 border-primary/10 bg-surface/95 shadow-sm backdrop-blur">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-semibold text-foreground">
@@ -224,7 +224,7 @@ export default function QuizPage() {
           </div>
 
           <Button
-            className="shrink-0 px-6"
+            className="w-full shrink-0 px-6 sm:w-auto"
             onClick={submit}
             disabled={answeredCount !== questions.length}
             isLoading={isSubmitting}
