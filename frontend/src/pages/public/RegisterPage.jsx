@@ -58,7 +58,7 @@ export default function RegisterPage() {
     icon={UserPlus}
     eyebrow="Create account"
     title="Create your learning account"
-    description="Create an account and start building your learning roadmap."
+    description="Create an account to start learning."
     footer={<span>Already have an account? <Link className="auth-link" to="/login">Log in</Link></span>}
   >
     <AuthFeedback message={errors.root?.message} tone="error" />
