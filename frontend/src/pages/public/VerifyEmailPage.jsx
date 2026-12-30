@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { MailCheck } from 'lucide-react';
 import Button from '../../components/common/Button.jsx';
-import ErrorMessage from '../../components/common/ErrorMessage.jsx';
 import Input from '../../components/common/Input.jsx';
-import AuthNotice from '../../components/auth/AuthNotice.jsx';
+import AuthFeedback from '../../components/auth/AuthFeedback.jsx';
 import AuthShell from '../../components/auth/AuthShell.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 
@@ -82,17 +81,28 @@ export default function VerifyEmailPage() {
       <Link to="/register" className="auth-link">Create account</Link>
     </div>}
   >
-    <div className="space-y-3">
-      {initialNotice && !token && <AuthNotice tone={initialNotice.tone}>{initialNotice.text}</AuthNotice>}
-      {status === 'verifying' && <AuthNotice>Verifying your email link…</AuthNotice>}
-      {status === 'success' && <AuthNotice tone="success">Email verified successfully. Redirecting to login…</AuthNotice>}
-      <ErrorMessage message={error} />
-    </div>
+    <AuthFeedback
+      message={
+        error ||
+        (status === 'success'
+          ? 'Email verified successfully. Redirecting to login…'
+          : status === 'verifying'
+            ? 'Verifying your email link…'
+            : message ||
+              (initialNotice && !token ? initialNotice.text : ''))
+      }
+      tone={
+        error
+          ? 'error'
+          : status === 'success' || message || initialNotice?.tone === 'success'
+            ? 'success'
+            : initialNotice?.tone || 'info'
+      }
+    />
 
     {canResend && <form onSubmit={resend} className="mt-5 space-y-4">
       <p className="text-sm leading-6 text-muted-foreground">Enter your email to request a new link. The response does not reveal whether the account exists.</p>
       <Input label="Email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" required />
-      {message && <AuthNotice tone="success">{message}</AuthNotice>}
       <Button type="submit" className="w-full" disabled={!email.trim()} isLoading={isResending} loadingLabel="Sending link...">Resend verification link</Button>
     </form>}
 
