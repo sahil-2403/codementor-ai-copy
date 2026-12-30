@@ -89,7 +89,7 @@ export default function LoginPage() {
         </div>
       }
     >
-      <div className="mt-4 justify-center items-center overflow-hidden">
+      <div className="mt-2 justify-center items-center overflow-hidden">
         <AuthFeedback
           message={
             errors.root?.message ||
