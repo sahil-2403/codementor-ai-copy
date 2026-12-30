@@ -22,7 +22,7 @@ function NavItem({ label, href, onClick, mobile = false }) {
     to={href}
     end={href === '/dashboard'}
     className={({ isActive }) => cn(
-      'rounded-control px-3 py-2 text-sm font-semibold transition duration-200',
+      'rounded-control px-2.5 py-1.5 text-xs font-semibold transition duration-200',
       mobile && 'w-full',
       isActive
         ? 'bg-primary-soft text-primary-strong'
@@ -74,10 +74,10 @@ export default function TopNavbar() {
 
   return <>
     <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to={homePath} className="flex min-w-0 items-center gap-2.5 font-bold text-foreground" aria-label="CodeMentor AI home">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-primary text-white shadow-sm" aria-hidden="true">
-            <BrainCircuit size={19} />
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-control bg-primary text-white shadow-sm" aria-hidden="true">
+            <BrainCircuit size={17} />
           </span>
           <span className="truncate">CodeMentor AI</span>
         </Link>
@@ -92,13 +92,13 @@ export default function TopNavbar() {
               <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
               <p className="text-xs capitalize text-muted-foreground">{user.role || 'learner'}</p>
             </div>
-            <Button variant="secondary" onClick={(event) => openLogoutDialog(event)} className="hidden gap-2 sm:inline-flex">
+            <Button variant="secondary" onClick={(event) => openLogoutDialog(event)} className="hidden min-h-9 gap-1.5 px-3 py-1.5 text-xs sm:inline-flex">
               <LogOut size={16} aria-hidden="true" /> Logout
             </Button>
             {learner && <button
               ref={menuButtonRef}
               type="button"
-              className="ui-button ui-button--secondary min-h-10 w-10 p-0 lg:hidden"
+              className="ui-button ui-button--secondary min-h-9 w-9 p-0 lg:hidden"
               onClick={() => setMobileOpen((value) => !value)}
               aria-expanded={mobileOpen}
               aria-controls={mobileNavId}
@@ -107,8 +107,8 @@ export default function TopNavbar() {
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>}
           </> : <>
-            <Link to="/login" className="ui-button ui-button--ghost min-h-9 px-3">Login</Link>
-            <Link to="/register" className="ui-button ui-button--primary min-h-9 px-3">Start</Link>
+            <Link to="/login" className="ui-button ui-button--ghost min-h-8 px-3 py-1 text-xs">Login</Link>
+            <Link to="/register" className="ui-button ui-button--primary min-h-8 px-3 py-1 text-xs">Start</Link>
           </>}
         </div>
       </div>
