@@ -74,7 +74,7 @@ function CourseCard({ course, selected, onSelect }) {
       aria-pressed={active}
       onClick={() => onSelect(course)}
       className={cn(
-        'relative min-h-[176px] w-[250px] shrink-0 rounded-panel border p-5 text-left transition sm:w-[280px]',
+        'relative min-h-[176px] w-[min(82vw,250px)] shrink-0 rounded-panel border p-4 text-left transition sm:w-[280px] sm:p-5',
         active
           ? 'border-primary bg-primary-soft/55 shadow-sm'
           : 'border-border bg-surface hover:border-primary/30 hover:shadow-sm'
@@ -109,7 +109,7 @@ function CourseRow({ title, children, id }) {
   return (
     <section aria-labelledby={id} className="space-y-3">
       <h2 id={id} className="text-lg font-bold text-foreground sm:text-xl">{title}</h2>
-      <div className="flex gap-4 overflow-x-auto pb-2 pr-2">{children}</div>
+      <div className="flex min-w-0 gap-3 overflow-x-auto overscroll-x-contain pb-2 pr-2 sm:gap-4">{children}</div>
     </section>
   );
 }
