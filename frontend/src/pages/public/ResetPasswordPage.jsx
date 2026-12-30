@@ -39,7 +39,7 @@ export default function ResetPasswordPage() {
       message={
         errors.root?.message ||
         (!token
-          ? 'This reset link is missing or incomplete. Request a new reset link.'
+          ? 'This reset link is missing or incomplete.'
           : '')
       }
       tone={errors.root?.message ? 'error' : 'warning'}
