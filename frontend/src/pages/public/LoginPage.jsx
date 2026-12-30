@@ -143,12 +143,12 @@ export default function LoginPage() {
               />
             </div>
 
-            <form onSubmit={handleSubmit(submit)} className="register-form my-2 w-full">
+            <form onSubmit={handleSubmit(submit)} className="register-form my-2 w-full" autoComplete="off">
               <div className="register-fields-grid">
                 <Input
                   label="Email address"
                   type="email"
-                  autoComplete="email"
+                  autoComplete="off"
                   {...register('email')}
                   error={errors.email?.message}
                   placeholder="Enter your email address"
@@ -159,7 +159,7 @@ export default function LoginPage() {
                   registration={register('password')}
                   error={errors.password?.message}
                   placeholder="Enter your password"
-                  autoComplete="current-password"
+                  autoComplete="new-password"
                 />
               </div>
 
